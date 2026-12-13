@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenNest — Nigeria's Trusted Property Marketplace | Buy, Rent & Shortlet</title>
+<meta name="description" content="Find title-verified houses, apartments, land and shortlets across Nigeria. ID-verified agents, free inspection booking and diaspora-ready support.">
+<meta name="theme-color" content="#0B8A44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B8A44'/%3E%3Cpath d='M32 14 12 32h6v16h10v-10h8v10h10V32h6L32 14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B8A44;
+  --green-dk:#076B33;
+  --deep:#06331C;
+  --deep2:#041F10;
+  --mint:#E9F7EF;
+  --mint2:#F4FAF6;
+  --gold:#F2B418;
+  --ink:#0F2317;
+  --mut:#51665A;
+  --line:#DCEAE1;
+  --bg:#F7FAF8;
+  --card:#FFFFFF;
+  --sh-sm:0 1px 2px rgba(6,51,28,.06),0 2px 8px rgba(6,51,28,.06);
+  --sh-md:0 6px 24px rgba(6,51,28,.10);
+  --sh-lg:0 16px 48px rgba(6,51,28,.16);
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased;
+  font-size:16px;line-height:1.55;
+}
+img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid rgba(11,138,68,.45);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.sec-title{font-size:clamp(24px,3.4vw,34px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 8px;font-weight:800}
+.sec-sub{color:var(--mut);max-width:660px;font-size:clamp(14px,1.6vw,16.5px);line-height:1.65;margin:0}
+.sec-head{margin-bottom:clamp(22px,3.5vw,34px)}
+section{padding:clamp(52px,8vw,88px) 0}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border-radius:12px;padding:12px 20px;font-size:14.5px;transition:.2s;border:1.5px solid transparent;white-space:nowrap}
+.btn svg{flex:0 0 auto}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dk)}
+.btn-gold{background:var(--gold);color:#2B1D00}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--green);color:var(--green)}
+.btn-lg{padding:15px 26px;font-size:15.5px;border-radius:14px}
+
+/* ---------- top strip ---------- */
+.topstrip{background:var(--deep2);color:#B9D8C4;font-size:12.5px;font-weight:600}
+.topstrip .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:38px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
+.topstrip .ts-items{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ts-item{display:inline-flex;align-items:center;gap:7px}
+.ts-item svg{color:var(--gold)}
+.ts-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ts-right a{color:#E8F5EC;font-weight:700}
+.ts-right a:hover{color:var(--gold)}
+@media(max-width:640px){.topstrip .ts-items{display:none}.topstrip .wrap{justify-content:center}}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.site.scrolled{box-shadow:var(--sh-sm)}
+.hd{display:flex;align-items:center;gap:clamp(10px,2vw,26px);height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green-dk));display:grid;place-items:center;box-shadow:0 3px 10px rgba(11,138,68,.35)}
+.logo b{color:var(--green)}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{padding:9px 13px;border-radius:10px;font-weight:600;font-size:14px;color:var(--ink)}
+nav.main a:hover{background:var(--mint);color:var(--green)}
+.hd-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff;transition:.2s}
+.icon-btn:hover{border-color:var(--green);color:var(--green)}
+.icon-btn .fbadge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#2B1D00;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.hamb{display:none}
+@media(max-width:920px){
+  nav.main{display:none}
+  .hamb{display:grid}
+  .hd-actions .btn{display:none}
+}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:0;z-index:90;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .dk{position:absolute;inset:0;background:rgba(4,26,15,.5);opacity:0;transition:.25s}
+.drawer.open .dk{opacity:1}
+.drawer .sheet{position:absolute;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;padding:20px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:.28s}
+.drawer.open .sheet{transform:none}
+.drawer .sheet a{padding:13px 12px;border-radius:12px;font-weight:700;font-size:15px}
+.drawer .sheet a:hover{background:var(--mint);color:var(--green)}
+.drawer .sheet .btn{margin-top:14px}
+.drawer .dclose{align-self:flex-end}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;background:var(--deep);overflow:clip}
+.hero-bg{position:absolute;inset:0;background:url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c977d38feee4.jpg') center/cover no-repeat}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,31,16,.96) 8%,rgba(6,51,28,.88) 40%,rgba(6,51,28,.42) 78%,rgba(6,51,28,.25) 100%)}
+.hero-fade{position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(180deg,transparent,var(--bg))}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(56px,8vw,96px)}
+.hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.12;letter-spacing:-.025em;margin:0 0 16px;font-weight:800;max-width:640px}
+.hero h1 .hl{color:var(--gold)}
+.hero .lead{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.87);max-width:560px;margin:0 0 22px;line-height:1.6}
+.gchips{display:flex;gap:10px;flex-wrap:wrap}
+.gchip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.gchip svg{color:var(--gold)}
+.hero-stats{position:absolute;right:clamp(16px,4vw,56px);top:clamp(56px,8vw,96px);z-index:3;display:flex;flex-direction:column;gap:12px}
+.hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);border-radius:16px;padding:14px 18px;min-width:190px}
+.hstat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.hstat span{font-size:12.5px;color:rgba(255,255,255,.78);font-weight:600}
+@media(max-width:1080px){.hero-stats{display:none}}
+
+/* ---------- search card ---------- */
+.search-card{position:relative;z-index:5;background:#fff;border-radius:20px;box-shadow:var(--sh-lg);padding:clamp(14px,2vw,18px);margin-top:clamp(26px,4vw,40px);margin-bottom:-84px}
+.tabs{display:inline-flex;background:var(--mint);padding:4px;border-radius:14px;width:100%;max-width:520px}
+.tab{flex:1;padding:10px 8px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mut);transition:.2s;text-align:center}
+.tab.active{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(11,138,68,.35)}
+.srow{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:10px;margin-top:14px}
+.field{position:relative}
+.field>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.field select,.field input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding-left:40px;padding-right:16px;font-weight:600;font-size:14.5px;color:var(--ink);appearance:none;-webkit-appearance:none}
+.field select:focus,.field input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(11,138,68,.15)}
+.field.sel::after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2.2px solid var(--mut);border-bottom:2.2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.search-btn{height:52px;padding:0 26px;border-radius:12px}
+.popular{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mut);font-weight:600}
+.popular a{padding:5px 10px;border-radius:999px;background:var(--mint2);border:1px solid var(--line);color:var(--mut);transition:.2s}
+.popular a:hover{color:var(--green);border-color:var(--green)}
+@media(max-width:880px){
+  .srow{grid-template-columns:1fr 1fr}
+  .search-btn{grid-column:1/-1}
+  .search-card{margin-bottom:-64px}
+  .trust{padding-top:calc(64px + clamp(52px,8vw,88px))}
+}
+@media(max-width:520px){
+  .srow{grid-template-columns:1fr}
+  .tab{font-size:13px;padding:9px 4px}
+}
+/* ---------- trust band ---------- */
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.t-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:var(--sh-sm);transition:.25s}
+.t-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:#BFE3CE}
+.t-ico{width:46px;height:46px;border-radius:13px;background:var(--mint);display:grid;place-items:center;color:var(--green);margin-bottom:14px}
+.t-card h3{font-size:15.5px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.t-card p{font-size:13.5px;color:var(--mut);margin:0;line-height:1.6}
+@media(max-width:880px){.trust-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.trust-grid{grid-template-columns:1fr}}
+
+/* ---------- listings ---------- */
+.l-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px;color:var(--mut);transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip.chip-saved.active{background:var(--gold);border-color:var(--gold);color:#2B1D00}
+.count-note{font-size:13.5px;color:var(--mut);font-weight:600}
+.grid-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:clamp(14px,2vw,22px);margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.25s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--mint)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-media img{transform:scale(1.04)}
+.badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em}
+.badge.verify{background:rgba(255,255,255,.95);color:var(--green);box-shadow:var(--sh-sm)}
+.badge.hot{background:var(--gold);color:#2B1D00}
+.badge.newb{background:rgba(255,255,255,.95);color:var(--deep);box-shadow:var(--sh-sm)}
+.purpose-pill{position:absolute;bottom:10px;left:10px;background:rgba(4,31,16,.72);color:#fff;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px)}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;color:#8AA294;box-shadow:var(--sh-sm);transition:.2s}
+.heart:hover{transform:scale(1.1);color:#E0475B}
+.heart.on{color:#E0475B}
+.heart.on svg{fill:currentColor}
+.card-body{padding:14px 16px 15px}
+.price{font-size:19px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.price .per{font-size:12.5px;color:var(--mut);font-weight:600;letter-spacing:0}
+.card h3{font-size:15px;font-weight:700;margin:6px 0 3px;line-height:1.35}
+.loc{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;font-weight:600}
+.loc svg{color:var(--green);flex:0 0 auto}
+.meta{display:flex;gap:12px;margin-top:10px;font-size:12.5px;color:var(--mut);font-weight:600;flex-wrap:wrap}
+.m-item{display:inline-flex;align-items:center;gap:5px}
+.m-item svg{color:var(--green)}
+.doc-row{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--mut);font-weight:600;flex-wrap:wrap}
+.doc-tag{background:var(--mint);color:var(--green);font-weight:800;padding:4px 9px;border-radius:8px;font-size:11px;display:inline-flex;align-items:center;gap:5px}
+.empty{display:none;text-align:center;padding:48px 20px;background:#fff;border:1.5px dashed var(--line);border-radius:18px;margin-top:24px}
+.empty h3{margin:10px 0 6px;font-size:18px}
+.empty p{color:var(--mut);font-size:14px;margin:0 0 18px}
+.demo-note{margin-top:18px;font-size:12.5px;color:#7B8F82;display:flex;align-items:center;gap:7px}
+
+/* ---------- areas ---------- */
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.area{position:relative;border-radius:18px;padding:22px;color:#fff;min-height:158px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:.25s;cursor:pointer}
+.area:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.area:nth-child(6n+1){background:linear-gradient(135deg,#0B8A44,#06331C)}
+.area:nth-child(6n+2){background:linear-gradient(135deg,#0E6B3C,#041F10)}
+.area:nth-child(6n+3){background:linear-gradient(135deg,#12854A,#06331C)}
+.area:nth-child(6n+4){background:linear-gradient(135deg,#0A7B3F,#052715)}
+.area:nth-child(6n+5){background:linear-gradient(135deg,#0F6E44,#041F10)}
+.area:nth-child(6n+6){background:linear-gradient(135deg,#0B8A44,#063A20)}
+.area::before{content:'';position:absolute;right:-34px;bottom:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.area::after{content:'';position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18M5 21V7l7-4 7 4v14'/%3E%3Cpath d='M9 21v-6h6v6'/%3E%3C/svg%3E");background-size:26px;background-position:center;background-repeat:no-repeat}
+.area h3{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.01em}
+.area .a-city{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.75);margin-top:2px}
+.a-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.a-price{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;backdrop-filter:blur(4px)}
+.a-count{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8)}
+.a-hot{position:absolute;left:22px;top:44px;display:inline-flex;align-items:center;gap:5px;background:var(--gold);color:#2B1D00;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+@media(max-width:880px){.areas-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.areas-grid{grid-template-columns:1fr}}
+
+/* ---------- insights (dark) ---------- */
+.insights{background:var(--deep);color:#fff;position:relative;overflow:clip}
+.insights::before{content:'';position:absolute;left:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(11,138,68,.35),transparent 70%)}
+.insights .sec-title{color:#fff}
+.insights .sec-sub{color:rgba(255,255,255,.72)}
+.ins-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.ins-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:20px 18px}
+.ins-card b{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;color:#fff}
+.ins-card b .u{color:var(--gold)}
+.ins-card span{font-size:12.8px;color:rgba(255,255,255,.72);line-height:1.5;display:block;margin-top:6px}
+.src-note{margin-top:22px;font-size:12px;color:rgba(255,255,255,.5);position:relative}
+@media(max-width:880px){.ins-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ins-grid{grid-template-columns:1fr}}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st}
+.step{position:relative;padding:0 6px}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px;box-shadow:0 5px 14px rgba(11,138,68,.3);margin-bottom:14px}
+.step:not(:last-child)::after{content:'';position:absolute;top:21px;left:56px;right:-6px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 13px)}
+.step h3{font-size:15.5px;font-weight:800;margin:0 0 6px}
+.step p{font-size:13.5px;color:var(--mut);margin:0;line-height:1.6}
+@media(max-width:880px){.steps{grid-template-columns:1fr 1fr}.step::after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ---------- diaspora split ---------- */
+.split{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,4.5vw,52px);align-items:center}
+.split-img{position:relative}
+.split-img img{border-radius:20px;width:100%;aspect-ratio:4/3.1;object-fit:cover;box-shadow:var(--sh-md)}
+.split-img .float-tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.96);border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh-md);font-size:13px;font-weight:700}
+.float-tag .cam{width:36px;height:36px;border-radius:10px;background:var(--mint);color:var(--green);display:grid;place-items:center}
+.checklist{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.checklist li{display:flex;gap:12px;align-items:flex-start}
+.checklist .ck{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-top:2px}
+.checklist b{display:block;font-size:15px;margin-bottom:2px}
+.checklist p{margin:0;font-size:13.8px;color:var(--mut);line-height:1.6}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+
+/* ---------- calculator ---------- */
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-md);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.calc-form{padding:clamp(22px,3.5vw,34px);display:flex;flex-direction:column;gap:16px}
+.cg label{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:7px;letter-spacing:.02em}
+.cg .in-wrap{position:relative}
+.cg input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 44px 0 14px;font-weight:700;font-size:15px;background:#fff}
+.cg input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(11,138,68,.15)}
+.cg .suffix{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:800;color:#8AA294}
+.cg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calc-res{background:linear-gradient(160deg,var(--mint),#DFF2E6);padding:clamp(22px,3.5vw,34px);display:flex;flex-direction:column;justify-content:center;gap:0}
+.rrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #C4E3D1;font-size:13.8px}
+.rrow span{color:var(--mut);font-weight:600}
+.rrow b{font-weight:800}
+.rrow.big{border-bottom:0;padding-top:14px}
+.rrow.big span{color:var(--ink);font-weight:800;font-size:14px}
+.rrow.big b{color:var(--green);font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em}
+.calc-note{font-size:12px;color:#6B8A77;margin-top:14px;line-height:1.55}
+@media(max-width:880px){.calc-card{grid-template-columns:1fr}}
+
+/* ---------- agents ---------- */
+.ag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ag-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;transition:.25s}
+.ag-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.ag-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em;flex:0 0 auto}
+.av1{background:linear-gradient(135deg,#0B8A44,#064E26)}
+.av2{background:linear-gradient(135deg,#0E7A55,#04301C)}
+.av3{background:linear-gradient(135deg,#0B8A44,#3C7A1E)}
+.av4{background:linear-gradient(135deg,#128A63,#06331C)}
+.ag-card h3{font-size:15.5px;font-weight:800;margin:0}
+.ag-role{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px}
+.ag-stats{display:flex;align-items:center;gap:6px;font-size:12.8px;color:var(--mut);font-weight:700;margin-bottom:14px;flex-wrap:wrap}
+.star{color:var(--gold)}
+.ag-badge{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--green);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px}
+@media(max-width:880px){.ag-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.ag-grid{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{max-width:800px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-bottom:12px;transition:.2s}
+.faq details[open]{border-color:#BFE3CE;box-shadow:var(--sh-sm)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;padding:17px 0;font-weight:700;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .plus{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800;transition:.25s;font-size:15px}
+.faq details[open] .plus{transform:rotate(45deg);background:var(--green);color:#fff}
+.faq .fa-body{padding:0 0 18px;color:var(--mut);font-size:14px;line-height:1.7}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:linear-gradient(120deg,var(--deep2),var(--deep) 60%,#0A4D28);border-radius:24px;color:#fff;padding:clamp(30px,5vw,54px);display:flex;align-items:center;justify-content:space-between;gap:26px;position:relative;overflow:hidden;flex-wrap:wrap}
+.cta-band::before{content:'';position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(242,180,24,.14)}
+.cta-band h2{margin:0 0 10px;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}
+.cta-band p{margin:0;color:rgba(255,255,255,.78);font-size:15px;max-width:520px;line-height:1.6}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--deep2);color:#B9D8C4;margin-top:clamp(52px,8vw,88px)}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.25fr;gap:clamp(26px,4vw,44px);padding:clamp(44px,6vw,64px) 0 34px}
+.f-brand .logo{color:#fff;margin-bottom:14px}
+.f-brand p{font-size:13.5px;line-height:1.65;color:#9FC3AB;max-width:320px;margin:0 0 18px}
+.socials{display:flex;gap:10px}
+.soc{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#CFE6D6;transition:.2s}
+.soc:hover{background:var(--green);border-color:var(--green);color:#fff}
+footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 16px}
+.f-links{display:flex;flex-direction:column;gap:2px}
+.f-links a{padding:6px 0;font-size:14px;color:#A7CBB4;font-weight:600;transition:.2s}
+.f-links a:hover{color:#fff}
+.f-contact li{display:flex;gap:11px;align-items:flex-start;font-size:13.8px;color:#A7CBB4;margin-bottom:13px;list-style:none;font-weight:600}
+.f-contact{padding:0;margin:0}
+.f-contact svg{color:var(--gold);flex:0 0 auto;margin-top:2px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.12);padding:20px 0 26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#7FA98D;font-weight:600}
+.f-disclaim{font-size:11.8px;color:#6E9A80;line-height:1.6;padding:0 0 26px;max-width:900px}
+@media(max-width:880px){.f-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+/* ---------- modal ---------- */
+.m-back{position:fixed;inset:0;background:rgba(4,26,15,.58);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.m-back.open{display:flex}
+.panel{background:#fff;border-radius:20px;max-width:780px;width:100%;max-height:min(92dvh,780px);overflow:auto;position:relative;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.m-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:var(--sh-md);z-index:2}
+.m-media{position:relative;aspect-ratio:16/9;overflow:hidden}
+.m-media img{width:100%;height:100%;object-fit:cover}
+.m-media .badges{top:14px;left:14px}
+.m-body{padding:clamp(18px,3vw,28px)}
+.m-price{font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--green);letter-spacing:-.02em}
+.m-body h3{font-size:clamp(18px,2.4vw,22px);margin:8px 0 4px;letter-spacing:-.01em}
+.m-loc{color:var(--mut);font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.fact{background:var(--mint2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fact svg{color:var(--green);margin:0 auto 6px}
+.fact b{display:block;font-size:14px}
+.fact span{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.m-doc{display:flex;align-items:center;gap:10px;background:var(--mint);border-radius:12px;padding:12px 15px;font-size:13.5px;font-weight:700;color:var(--green);margin-bottom:16px}
+.m-desc{color:var(--mut);font-size:14.2px;line-height:1.7;margin:0 0 20px}
+.m-agent{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex-wrap:wrap;margin-bottom:20px}
+.m-agent .avatar{width:46px;height:46px;font-size:15px}
+.m-agent b{font-size:14.5px;display:block}
+.m-agent .ag-role{margin:1px 0 0}
+.m-agent .ag-badge{margin-left:auto}
+.m-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.m-form input{height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;font-size:14px;font-weight:600;background:#fff;width:100%}
+.m-form input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(11,138,68,.15)}
+.m-form .btn{grid-column:1/-1}
+@media(max-width:640px){.facts{grid-template-columns:1fr 1fr}.m-form{grid-template-columns:1fr}}
+
+/* ---------- toast & whatsapp ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--deep2);color:#fff;padding:13px 20px;border-radius:13px;box-shadow:var(--sh-lg);font-size:14px;font-weight:700;z-index:120;opacity:0;transition:.3s;display:flex;align-items:center;gap:10px;max-width:92vw}
+.toast.show{transform:translateX(-50%);opacity:1}
+.toast svg{color:var(--gold);flex:0 0 auto}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1FA855;display:grid;place-items:center;color:#fff;box-shadow:0 10px 26px rgba(31,168,85,.45);transition:.25s}
+.wa-float:hover{transform:scale(1.08)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- top strip -->
+<div class="topstrip">
+  <div class="wrap">
+    <div class="ts-items">
+      <span class="ts-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Title-verified listings</span>
+      <span class="ts-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Every agent ID-checked</span>
+      <span class="ts-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Free inspection booking</span>
+    </div>
+    <div class="ts-right">
+      <a href="tel:+2347000000000">+234 700 000 0000</a>
+      <a href="#list-property">List your property</a>
+    </div>
+  </div>
+</div>
+
+<!-- header -->
+<header class="site" id="siteHeader">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="GreenNest home">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2.5 11h2.6v9h5.4v-6h3v6h5.4v-9h2.6L12 3z"/></svg></span>
+      Green<b>Nest</b>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#listings" data-nav-purpose="buy">Buy</a>
+      <a href="#listings" data-nav-purpose="rent">Rent</a>
+      <a href="#listings" data-nav-purpose="shortlet">Shortlet</a>
+      <a href="#listings" data-nav-purpose="land">Land</a>
+      <a href="#areas">Areas</a>
+      <a href="#mortgage">Mortgage</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hd-actions">
+      <button class="icon-btn" id="favBtn" aria-label="Saved properties">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.6l-1.1-1a5.5 5.5 0 0 0-7.7 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <span class="fbadge" id="favBadge" hidden>0</span>
+      </button>
+      <a href="#list-property" class="btn btn-primary">Post a Listing</a>
+      <button class="icon-btn hamb" id="menuBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="dk" data-close-drawer></div>
+  <div class="sheet" role="dialog" aria-label="Menu">
+    <button class="icon-btn dclose" data-close-drawer aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <a href="#listings" data-nav-purpose="buy">Buy</a>
+    <a href="#listings" data-nav-purpose="rent">Rent</a>
+    <a href="#listings" data-nav-purpose="shortlet">Shortlet</a>
+    <a href="#listings" data-nav-purpose="land">Land</a>
+    <a href="#areas">Area guides</a>
+    <a href="#mortgage">Mortgage calculator</a>
+    <a href="#agents">Verified agents</a>
+    <a href="#faq">FAQ</a>
+    <a href="#list-property" class="btn btn-primary">Post a Listing</a>
+  </div>
+</div>
+
+<!-- hero -->
+<section class="hero" style="padding:0">
+  <div class="hero-bg" role="img" aria-label="Modern Nigerian residential estate"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-stats">
+    <div class="hstat"><b>13,400+</b><span>Verified live listings</span></div>
+    <div class="hstat"><b>3,100+</b><span>ID-verified agents & developers</span></div>
+    <div class="hstat"><b>36 states</b><span>Across Nigeria, incl. FCT</span></div>
+  </div>
+  <div class="wrap">
+    <h1>Find a home you can <span class="hl">actually trust</span> in Nigeria.</h1>
+    <p class="lead">Every listing is title-checked at the Lands Bureau before it goes live — no omonile stories, no missing documents, no surprises.</p>
+    <div class="gchips">
+      <span class="gchip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> C of O &amp; Governor's Consent verified</span>
+      <span class="gchip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free inspections</span>
+      <span class="gchip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Diaspora-ready</span>
+    </div>
+
+    <form class="search-card" id="searchForm" aria-label="Property search">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-purpose="buy" role="tab" aria-selected="true">Buy</button>
+        <button type="button" class="tab" data-purpose="rent" role="tab" aria-selected="false">Rent</button>
+        <button type="button" class="tab" data-purpose="shortlet" role="tab" aria-selected="false">Shortlet</button>
+        <button type="button" class="tab" data-purpose="land" role="tab" aria-selected="false">Land</button>
+      </div>
+      <div class="srow">
+        <div class="field sel">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="fLoc" aria-label="Location">
+            <option value="any">Anywhere in Nigeria</option>
+            <option value="Lagos|Lekki Phase 1">Lekki Phase 1, Lagos</option>
+            <option value="Lagos|Ajah">Ajah, Lagos</option>
+            <option value="Lagos|Ibeju-Lekki">Ibeju-Lekki, Lagos</option>
+            <option value="Lagos|Ikeja GRA">Ikeja GRA, Lagos</option>
+            <option value="Lagos|Yaba">Yaba, Lagos</option>
+            <option value="Lagos|Victoria Island">Victoria Island, Lagos</option>
+            <option value="Abuja|Gwarinpa">Gwarinpa, Abuja</option>
+            <option value="Abuja|Wuse 2">Wuse 2, Abuja</option>
+            <option value="Abuja|Maitama">Maitama, Abuja</option>
+            <option value="Abuja|Katampe Extension">Katampe Ext., Abuja</option>
+            <option value="Port Harcourt|GRA Phase 2">GRA Phase 2, Port Harcourt</option>
+            <option value="Ibadan|Bodija">Bodija, Ibadan</option>
+          </select>
+        </div>
+        <div class="field sel">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          <select id="fType" aria-label="Property type">
+            <option value="any">Any property type</option>
+            <option>Duplex</option>
+            <option>Flat / Apartment</option>
+            <option>Bungalow</option>
+            <option>Terrace</option>
+            <option>Land</option>
+            <option>Shortlet</option>
+          </select>
+        </div>
+        <div class="field sel">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+          <select id="fBudget" aria-label="Budget"></select>
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Search
+        </button>
+      </div>
+      <div class="popular">
+        <span>Popular:</span>
+        <a href="#listings" data-loc="Lagos|Lekki Phase 1">Lekki Phase 1</a>
+        <a href="#listings" data-loc="Lagos|Ajah">Ajah</a>
+        <a href="#listings" data-loc="Abuja|Gwarinpa">Gwarinpa</a>
+        <a href="#listings" data-loc="Lagos|Ibeju-Lekki">Ibeju-Lekki</a>
+        <a href="#listings" data-loc="Ibadan|Bodija">Bodija</a>
+      </div>
+    </form>
+  </div>
+  <div class="hero-fade"></div>
+</section>
+
+<!-- trust band -->
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="t-card rv">
+        <div class="t-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Title-verified listings</h3>
+        <p>We search the C of O, Governor's Consent, Deed and Survey at the State Lands Bureau before a listing goes live.</p>
+      </div>
+      <div class="t-card rv">
+        <div class="t-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>ID-verified agents</h3>
+        <p>Every agent and developer passes NIN and business verification. Deal with real people, not ghosts.</p>
+      </div>
+      <div class="t-card rv">
+        <div class="t-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+        <h3>Free inspection booking</h3>
+        <p>Book online, inspect physically or by live video. Inspection is always free — report anyone who asks you to pay.</p>
+      </div>
+      <div class="t-card rv">
+        <div class="t-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></div>
+        <h3>Diaspora-ready</h3>
+        <p>Live video tours, vetted lawyers and power-of-attorney support so you can buy confidently from anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- listings -->
+<section id="listings" style="padding-top:0">
+  <div class="wrap">
+    <div class="l-head rv">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Featured listings</span>
+        <h2 class="sec-title">Handpicked &amp; title-verified</h2>
+        <p class="sec-sub">Homes, land and shortlets our verification team has personally checked — documents, access road and agent identity.</p>
+      </div>
+      <span class="count-note" id="countNote"></span>
+    </div>
+    <div class="chips rv" role="group" aria-label="Filter by city">
+      <button class="chip active" data-city="all">All Nigeria</button>
+      <button class="chip" data-city="Lagos">Lagos</button>
+      <button class="chip" data-city="Abuja">Abuja</button>
+      <button class="chip" data-city="Port Harcourt">Port Harcourt</button>
+      <button class="chip" data-city="Ibadan">Ibadan</button>
+      <button class="chip chip-saved" data-city="saved" id="savedChip" hidden>♥ Saved</button>
+    </div>
+    <div class="grid-l" id="grid"></div>
+    <div class="empty" id="emptyState">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9DB8A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+      <h3>No properties match that search</h3>
+      <p>Try widening your budget or picking a different area.</p>
+      <button class="btn btn-primary" id="resetFilters">Reset search</button>
+    </div>
+    <p class="demo-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg> Preview build — sample listings shown. Your live inventory appears here once connected.</p>
+  </div>
+</section>
+
+<!-- areas -->
+<section id="areas" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span> Popular areas</span>
+      <h2 class="sec-title">Where Nigerians are buying right now</h2>
+      <p class="sec-sub">Real demand, real prices. Tap an area to see verified listings with honest, checked documents.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area rv" data-loc="Lagos|Lekki Phase 1">
+        <div><h3>Lekki Phase 1</h3><div class="a-city">Lagos</div></div>
+        <div class="a-foot"><span class="a-price">Duplexes from ₦180M</span><span class="a-count">1,250+ listings</span></div>
+      </div>
+      <div class="area rv" data-loc="Lagos|Ajah">
+        <div><h3>Ajah</h3><div class="a-city">Lagos</div></div>
+        <div class="a-foot"><span class="a-price">Homes from ₦85M</span><span class="a-count">980+ listings</span></div>
+      </div>
+      <div class="area rv" data-loc="Lagos|Ikeja GRA">
+        <div><h3>Ikeja GRA</h3><div class="a-city">Lagos Mainland</div></div>
+        <div class="a-foot"><span class="a-price">Homes from ₦95M</span><span class="a-count">460+ listings</span></div>
+      </div>
+      <div class="area rv" data-loc="Abuja|Gwarinpa">
+        <div><h3>Gwarinpa</h3><div class="a-city">Abuja (FCT)</div></div>
+        <div class="a-foot"><span class="a-price">Flats from ₦2.8M/yr</span><span class="a-count">890+ listings</span></div>
+      </div>
+      <div class="area rv" data-loc="Lagos|Yaba">
+        <div><h3>Yaba</h3><div class="a-city">Lagos</div></div>
+        <div class="a-foot"><span class="a-price">Flats from ₦2.5M/yr</span><span class="a-count">640+ listings</span></div>
+      </div>
+      <div class="area rv" data-loc="Lagos|Ibeju-Lekki">
+        <span class="a-hot">★ Growth hotspot</span>
+        <div><h3>Ibeju-Lekki</h3><div class="a-city">Lagos</div></div>
+        <div class="a-foot"><span class="a-price">Plots from ₦5M</span><span class="a-count">1,100+ listings</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- market insights -->
+<section class="insights">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow" style="color:var(--gold)"><span class="dot" style="background:var(--gold)"></span> Market insights</span>
+      <h2 class="sec-title">The Nigerian market, in plain numbers</h2>
+      <p class="sec-sub">Property here rewards patience and good documents. We publish honest data so you don't overpay.</p>
+    </div>
+    <div class="ins-grid">
+      <div class="ins-card rv"><b>₦302.9<span class="u">M</span></b><span>Median asking price nationally — NPC Rent &amp; Price Index, Nov 2026</span></div>
+      <div class="ins-card rv"><b>₦12.6<span class="u">M</span></b><span>Median yearly rent nationally — NPC index, Nov 2026</span></div>
+      <div class="ins-card rv"><b>₦55<span class="u">M</span></b><span>Average home price in Lagos — 2025 housing market review</span></div>
+      <div class="ins-card rv"><b>US$2.42<span class="u">tn</span></b><span>Projected real estate market value in Nigeria by 2026 — Statista outlook</span></div>
+    </div>
+    <p class="src-note">Sources: Nigeria Property Centre Rent &amp; Price Index (Nov 2026) · HouseXplorer 2025 housing review · Statista Real Estate — Nigeria outlook. Figures are market-wide medians, not guarantees for a specific property.</p>
+  </div>
+</section>
+
+<!-- how it works -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span> How it works</span>
+      <h2 class="sec-title">From search to keys in hand — safely</h2>
+      <p class="sec-sub">The process that keeps omonile drama, fake agents and lost deposits out of your story.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>Search &amp; shortlist</h3><p>Filter by area, budget and property type across Lagos, Abuja, Port Harcourt, Ibadan and beyond.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>We verify first</h3><p>Documents are checked at the Lands Bureau and agents are ID-verified before a listing ever goes live.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Inspect for free</h3><p>Book a physical visit or a live video tour. Inspection is free — always. Never pay to "see" land.</p></div>
+      <div class="step rv"><div class="n">4</div><h3>Close the deal safely</h3><p>Lawyer-drawn deeds, documented payments and Governor's Consent processed after purchase.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- diaspora -->
+<section id="diaspora" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow"><span class="dot"></span> For the diaspora</span>
+      <h2 class="sec-title">Buy back home with your eyes open</h2>
+      <p class="sec-sub">Half the horror stories about buying in Nigeria happen to people buying from London, Houston or Toronto. We built GreenNest to end that.</p>
+      <ul class="checklist">
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Live video inspections</b><p>Walk through every room, road and boundary on a video call — you see exactly what we see.</p></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Vetted property lawyers</b><p>Independent counsel reviews the C of O, Deed of Assignment and Survey before any money moves.</p></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Power of attorney &amp; remote closing</b><p>Sign, pay and register with your lawyer acting for you. Documents couriered and digitally shared.</p></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Omonile-proof buying</b><p>We confirm land is free of family claims and government acquisition before it reaches your screen.</p></div></li>
+      </ul>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://wa.me/2347000000000?text=Hello%20GreenNest%2C%20I%27m%20in%20the%20diaspora%20and%20I%27d%20like%20to%20talk%20to%20an%20advisor." class="btn btn-primary" target="_blank" rel="noopener">Talk to a diaspora advisor</a>
+        <a href="#faq" class="btn btn-line">How verification works</a>
+      </div>
+    </div>
+    <div class="split-img rv">
+      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e282fa507738.jpg" alt="Residential estate land in Nigeria seen from above" loading="lazy">
+      <div class="float-tag"><span class="cam"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span> Live video tour available</div>
+    </div>
+  </div>
+</section>
+
+<!-- mortgage calculator -->
+<section id="mortgage" style="background:var(--mint2)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span> Mortgage calculator</span>
+      <h2 class="sec-title">Know what you can afford — before you fall in love</h2>
+      <p class="sec-sub">Mortgages are hard to get in Nigeria, so plan with numbers. Move the sliders, see the truth.</p>
+    </div>
+    <div class="calc-card rv">
+      <div class="calc-form">
+        <div class="cg">
+          <label for="cIncome">Your monthly income</label>
+          <div class="in-wrap"><input type="number" id="cIncome" value="1500000" min="0" step="50000"><span class="suffix">₦/month</span></div>
+        </div>
+        <div class="cg-grid">
+          <div class="cg">
+            <label for="cEquity">Equity contribution</label>
+            <div class="in-wrap"><input type="number" id="cEquity" value="25" min="10" max="70"><span class="suffix">%</span></div>
+          </div>
+          <div class="cg">
+            <label for="cRate">Interest rate</label>
+            <div class="in-wrap"><input type="number" id="cRate" value="18.5" min="5" max="35" step="0.5"><span class="suffix">% p.a.</span></div>
+          </div>
+          <div class="cg" style="grid-column:1/-1">
+            <label for="cTenure">Loan tenure</label>
+            <div class="in-wrap"><input type="number" id="cTenure" value="15" min="5" max="30"><span class="suffix">years</span></div>
+          </div>
+        </div>
+        <p class="calc-note">Assumes monthly repayments capped at ~33% of income — the ceiling most Nigerian lenders apply. Commercial mortgage rates typically range 18–25% p.a.; NHF loans are cheaper but capped. Figures are indicative, not an offer.</p>
+      </div>
+      <div class="calc-res">
+        <div class="rrow"><span>Property price you can afford</span></div>
+        <div class="rrow big"><span>Affordable budget</span><b id="rPrice">—</b></div>
+        <div class="rrow"><span>Equity contribution (<span id="rEqPct">25</span>%)</span><b id="rEquity">—</b></div>
+        <div class="rrow"><span>Loan amount</span><b id="rLoan">—</b></div>
+        <div class="rrow"><span>Monthly repayment</span><b id="rMonthly">—</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- agents -->
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span> Verified agents</span>
+      <h2 class="sec-title">Real people. Real offices. Real receipts.</h2>
+      <p class="sec-sub">Our top-rated agents this month — NIN-verified, review-scored and accountable to GreenNest.</p>
+    </div>
+    <div class="ag-grid">
+      <div class="ag-card rv">
+        <div class="ag-top"><div class="avatar av1">AO</div><div><h3>Amaka Obi</h3><div class="ag-role">Lekki · Ajah · Ibeju-Lekki</div></div></div>
+        <div class="ag-stats"><span class="star">★</span> 4.9 · 142 listings · replies in 5 min</div>
+        <span class="ag-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ID Verified</span>
+      </div>
+      <div class="ag-card rv">
+        <div class="ag-top"><div class="avatar av2">TB</div><div><h3>Tunde Bakare</h3><div class="ag-role">Ikeja · Yaba · Mainland</div></div></div>
+        <div class="ag-stats"><span class="star">★</span> 4.8 · 98 listings · replies in 12 min</div>
+        <span class="ag-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ID Verified</span>
+      </div>
+      <div class="ag-card rv">
+        <div class="ag-top"><div class="avatar av3">NE</div><div><h3>Ngozi Eze</h3><div class="ag-role">Abuja (FCT) · Nasarawa</div></div></div>
+        <div class="ag-stats"><span class="star">★</span> 4.9 · 120 listings · replies in 8 min</div>
+        <span class="ag-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ID Verified</span>
+      </div>
+      <div class="ag-card rv">
+        <div class="ag-top"><div class="avatar av4">ED</div><div><h3>Emeka Duru</h3><div class="ag-role">Port Harcourt · SE states</div></div></div>
+        <div class="ag-stats"><span class="star">★</span> 4.7 · 76 listings · replies in 15 min</div>
+        <span class="ag-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ID Verified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv" style="text-align:center">
+      <span class="eyebrow" style="justify-content:center"><span class="dot"></span> Questions, answered</span>
+      <h2 class="sec-title">Before you pay anybody anything</h2>
+    </div>
+    <div class="faq">
+      <details class="rv" open>
+        <summary>How does GreenNest verify a property? <span class="plus">+</span></summary>
+        <div class="fa-body">Three checks, in order. First, documents: we conduct a search at the State Lands Bureau to confirm the C of O or Governor's Consent, the Deed of Assignment and the Survey Plan, and chart the land to rule out government acquisition. Second, the agent: NIN and business verification, plus an office visit where possible. Third, the property itself: a team member physically visits to confirm access roads, boundaries and that what is on the ground matches the papers.</div>
+      </details>
+      <details class="rv">
+        <summary>Do I pay anything to inspect a property? <span class="plus">+</span></summary>
+        <div class="fa-body">No. Inspection is free on GreenNest — physical visits and live video tours alike. If any "agent" asks you for an inspection fee, site-seeing fee or "appointment money", that is a red flag: report the listing and we will pull it and investigate.</div>
+      </details>
+      <details class="rv">
+        <summary>What documents must I check before paying for land or a house? <span class="plus">+</span></summary>
+        <div class="fa-body">At minimum: the Certificate of Occupancy (C of O) or Governor's Consent, the registered Survey Plan, and the Deed of Assignment or Contract of Sale. For land, also confirm any Excision and Gazette documents and chart the survey at the Surveyor-General's office. Our verification guide walks you through each one — and every verified listing on GreenNest already carries these checks.</div>
+      </details>
+      <details class="rv">
+        <summary>I live abroad. Can I really buy without travelling? <span class="plus">+</span></summary>
+        <div class="fa-body">Yes — that is exactly what our diaspora track is for: live video inspections, an independent vetted lawyer who reviews the title and drafts the deed, power-of-attorney arrangements, and milestone-based payments that only move when verified documents land. Nothing is paid against a promise.</div>
+      </details>
+      <details class="rv">
+        <summary>What fees should I expect beyond the property price? <span class="plus">+</span></summary>
+        <div class="fa-body">In Nigeria it is normal to budget for agency (typically 5–10% on sales), legal/documentation (around 5%), and government fees such as consent fees, stamp duty and registration when perfecting title. We disclose every fee in writing before you commit — no surprise "office maintenance" charges.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section id="list-property" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div>
+        <h2>Own a property? List it free.</h2>
+        <p>Reach serious buyers and tenants across Nigeria and the diaspora. Our team checks your documents first, so your listing arrives with trust already built in.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/2347000000000?text=Hello%20GreenNest%2C%20I%20want%20to%20list%20my%20property." class="btn btn-gold btn-lg" target="_blank" rel="noopener">Create free agent account</a>
+        <a href="#faq" class="btn btn-ghost btn-lg">How verification works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2.5 11h2.6v9h5.4v-6h3v6h5.4v-9h2.6L12 3z"/></svg></span> Green<b>Nest</b></a>
+        <p>Nigeria's trust-first property marketplace. Title-verified homes, land and shortlets with ID-checked agents — from Lekki to Gwarinpa and everywhere serious buyers look.</p>
+        <div class="socials">
+          <a class="soc" href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+          <a class="soc" href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="soc" href="#" aria-label="X (Twitter)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3H21l-7.1 8.1L22 21h-6.6l-5.1-6.2L4.5 21H1.2l7.6-8.7L2 3h6.8l4.6 5.6L17.7 3zm-1.2 16h1.8L7.7 4.9H5.8L16.5 19z"/></svg></a>
+          <a class="soc" href="#" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.6H3.6V21h3.3V8.6zM5.3 3.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM20.4 13.9c0-3.2-1.7-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.6H10V21h3.3v-6.7c0-1.6.8-2.6 2.1-2.6 1.2 0 1.8.9 1.8 2.6V21h3.2v-7.1z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <div class="f-links">
+          <a href="#listings" data-nav-purpose="buy">Houses for sale</a>
+          <a href="#listings" data-nav-purpose="rent">Houses for rent</a>
+          <a href="#listings" data-nav-purpose="shortlet">Shortlets</a>
+          <a href="#listings" data-nav-purpose="land">Land &amp; plots</a>
+          <a href="#areas">Area guides</a>
+          <a href="#mortgage">Mortgage calculator</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="f-links">
+          <a href="#trust">Why GreenNest</a>
+          <a href="#agents">Verified agents</a>
+          <a href="#list-property">Become an agent</a>
+          <a href="#diaspora">Diaspora services</a>
+          <a href="#faq">Help centre</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="f-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c1 .3 1.9.6 2.9.7a2 2 0 0 1 1.7 1.9z"/></svg> +234 700 000 0000</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg> hello@greennest.ng</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> 14B Admiralty Way, Lekki Phase 1, Lagos</li>
+        </ul>
+      </div>
+    </div>
+    <p class="f-disclaim">GreenNest preview build: listings, agents, prices and market statistics on this page are sample data for design review, not live offers. Market figures are sourced from the Nigeria Property Centre Rent &amp; Price Index (Nov 2026), HouseXplorer's 2025 housing review and Statista's Nigeria real estate outlook.</p>
+    <div class="f-bottom">
+      <span>© <span id="yy">2026</span> GreenNest Properties Ltd. All rights reserved.</span>
+      <span>Terms of Use · Privacy Policy · Report a listing</span>
+    </div>
+  </div>
+</footer>
+
+<!-- listing modal -->
+<div class="m-back" id="modal" role="dialog" aria-modal="true" aria-label="Property details">
+  <div class="panel">
+    <button class="m-close" id="modalClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="m-media">
+      <img id="mImg" src="" alt="">
+      <div class="badges" id="mBadges"></div>
+      <span class="purpose-pill" id="mPurpose"></span>
+    </div>
+    <div class="m-body">
+      <div class="m-price"><span id="mPrice"></span> <span class="per" id="mPer"></span></div>
+      <h3 id="mTitle"></h3>
+      <div class="m-loc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="mLoc"></span></div>
+      <div class="facts" id="mFacts"></div>
+      <div class="m-doc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span id="mDoc"></span></div>
+      <p class="m-desc" id="mDesc"></p>
+      <div class="m-agent" id="mAgent"></div>
+      <b style="font-size:14px">Book a free inspection</b>
+      <form class="m-form" id="inspectForm">
+        <input type="text" id="inName" placeholder="Your full name" required>
+        <input type="tel" id="inPhone" placeholder="Phone / WhatsApp" required>
+        <input type="date" id="inDate" required>
+        <button type="submit" class="btn btn-primary btn-lg">Request free inspection</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="toastMsg"></span></div>
+
+<!-- whatsapp float -->
+<a class="wa-float" href="https://wa.me/2347000000000?text=Hello%20GreenNest!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 9.2c.3 2.2 2.6 4.4 4.9 4.9l1-1.2 1.9.9c-.2 1.2-1 1.7-2.2 1.5-3-.5-5.9-3.3-6.4-6.3-.2-1.2.3-2 1.5-2.2l.9 1.9-1.1 1z" fill="#fff" stroke="none"/></svg>
+</a>
+<script>
+/* ================= GreenNest — front-end demo logic ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const CDN = 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/';
+const NF = n => '₦' + Math.round(n).toLocaleString('en-NG');
+const PURPOSE_LABEL = { buy: 'For Sale', rent: 'For Rent', shortlet: 'Shortlet', land: 'Land for Sale' };
+const PURPOSE_NAME  = { buy: 'property', rent: 'rental', shortlet: 'shortlet', land: 'land listing' };
+
+/* ---------- listings data (sample) ---------- */
+const listings = [
+  { id:'gn1', t:'4-Bedroom Fully Detached Duplex + BQ', purpose:'buy', type:'Duplex', city:'Lagos', area:'Lekki Phase 1',
+    price:285000000, per:'', beds:4, baths:6, sqm:'680 sqm', img:'2f8d2b69d9e8.jpg', doc:"C of O + Governor's Consent",
+    agent:'Amaka Obi', agency:'GreenNest Lekki', hot:true,
+    desc:'Corner-piece duplex on a tarred estate road off Admiralty Way. Fully serviced, fitted kitchen, rooftop terrace and staff quarters. Title searched and confirmed at the Lagos Lands Bureau.' },
+  { id:'gn2', t:'5-Bedroom Smart Duplex with Home Office', purpose:'buy', type:'Duplex', city:'Lagos', area:'Ajah',
+    price:165000000, per:'', beds:5, baths:5, sqm:'600 sqm', img:'fa6aa6a06d44.jpg', doc:"Governor's Consent",
+    agent:'Tunde Bakare', agency:'Mainland Homes Ltd', hot:false, newb:true,
+    desc:'Newly built smart duplex in a gated scheme off Lekki-Epe Expressway. Solar inverter, CCTV, pop ceiling finishing and children\u2019s playground. Governor\u2019s Consent processed and ready.' },
+  { id:'gn3', t:'3-Bedroom Serviced Flat (24/7 Power)', purpose:'buy', type:'Flat / Apartment', city:'Abuja', area:'Gwarinpa',
+    price:145000000, per:'', beds:3, baths:3, sqm:'110 sqm', img:'b035d8536432.jpg', doc:'C of O',
+    agent:'Ngozi Eze', agency:'FCT Verified Homes', hot:false,
+    desc:'Third-floor serviced apartment in a managed block with central generator, treated water and security. Walking distance to 3rd Avenue shops. Documents verified with AMAC and FCTA records.' },
+  { id:'gn4', t:'500 sqm Dry Plot — Eleko Zone', purpose:'land', type:'Land', city:'Lagos', area:'Ibeju-Lekki',
+    price:10500000, per:'', beds:null, baths:null, sqm:'500 sqm', img:'22d483ec3800.jpg', doc:'Estate C of O + Registered Survey',
+    agent:'Amaka Obi', agency:'GreenNest Lekki', hot:true,
+    desc:'Fenced estate land minutes from the Lekki Deep Sea Port corridor. Dry, buildable, no omonile claims — estate C of O and charted survey confirmed. Instant allocation after payment.' },
+  { id:'gn5', t:'4-Bedroom Terraced Duplex (GRA)', purpose:'buy', type:'Terrace', city:'Lagos', area:'Ikeja GRA',
+    price:120000000, per:'', beds:4, baths:5, sqm:'450 sqm', img:'bbc47e3d1787.jpg', doc:"Governor's Consent",
+    agent:'Tunde Bakare', agency:'Mainland Homes Ltd', hot:false,
+    desc:'Renovated terrace in the heart of Ikeja GRA with borehole, inverter system and secure estate gate. Quiet street, 10 minutes from the airport road. Clean title, no encumbrances.' },
+  { id:'gn6', t:'4-Bedroom Detached House + 2 Studios', purpose:'buy', type:'Duplex', city:'Port Harcourt', area:'GRA Phase 2',
+    price:95000000, per:'', beds:4, baths:5, sqm:'520 sqm', img:'c29fdc6d5084.jpg', doc:'C of O',
+    agent:'Emeka Duru', agency:'Rivers Property Hub', hot:false,
+    desc:'Family home on a mature street in GRA Phase 2 with two self-contained studio units — live and earn. Borehole, 30kVA generator bay and perimeter fencing. C of O verified.' },
+  { id:'gn7', t:'3-Bedroom Apartment (Serviced)', purpose:'rent', type:'Flat / Apartment', city:'Abuja', area:'Wuse 2',
+    price:3500000, per:'/yr', beds:3, baths:3, sqm:'125 sqm', img:'4907bf9573dd.jpg', doc:'C of O',
+    agent:'Ngozi Eze', agency:'FCT Verified Homes', hot:true,
+    desc:'Bright serviced apartment in Wuse 2 with elevator, central generator and dedicated parking. Walk to banks, restaurants and Aminu Kano Crescent. One year advance, agency and caution fees apply.' },
+  { id:'gn8', t:'2-Bedroom Apartment (All Ensuite)', purpose:'rent', type:'Flat / Apartment', city:'Lagos', area:'Lekki Phase 1',
+    price:3200000, per:'/yr', beds:2, baths:2, sqm:'95 sqm', img:'49300205fae0.jpg', doc:"Governor's Consent",
+    agent:'Amaka Obi', agency:'GreenNest Lekki', hot:false,
+    desc:'Tastefully finished 2-bed off Freedom Way with fitted kitchen, wardrobe closets and shared gym. Water and security included; service charge billed separately.' },
+  { id:'gn9', t:'2-Bedroom Flat near Unilag', purpose:'rent', type:'Flat / Apartment', city:'Lagos', area:'Yaba',
+    price:2500000, per:'/yr', beds:2, baths:2, sqm:'80 sqm', img:'4ff4a83c1552.jpeg', doc:'C of O',
+    agent:'Tunde Bakare', agency:'Mainland Homes Ltd', hot:false,
+    desc:'Well-maintained flat in a block of six, five minutes from the University of Lagos main gate. Borehole and prepaid meter. Ideal for staff and postgraduate students.' },
+  { id:'gn10', t:'3-Bedroom Bungalow in Gated Estate', purpose:'rent', type:'Bungalow', city:'Ibadan', area:'Bodija',
+    price:1200000, per:'/yr', beds:3, baths:3, sqm:'220 sqm', img:'d03a2e35f7d4.jpg', doc:'C of O',
+    agent:'Emeka Duru', agency:'Rivers Property Hub', hot:false,
+    desc:'Quiet gated estate living in old Bodija: three ensuite rooms, private compound and mature garden. 15 minutes to UI and Bodija Market. Annual rent, no hidden fees.' },
+  { id:'gn11', t:'Luxury 2-Bed Serviced Shortlet', purpose:'shortlet', type:'Shortlet', city:'Lagos', area:'Victoria Island',
+    price:180000, per:'/night', beds:2, baths:2, sqm:'98 sqm', img:'37926c7b2082.jpg', doc:'Owner title on file + shortlet permit',
+    agent:'Amaka Obi', agency:'GreenNest Lekki', hot:true,
+    desc:'Executive shortlet on Adeola Odeku: fast wifi, Netflix, 24/7 power, daily housekeeping and airport pickup on request. Minimum stay two nights; ID verification required at check-in.' },
+  { id:'gn12', t:'Cozy 1-Bed Shortlet (Maitama)', purpose:'shortlet', type:'Shortlet', city:'Abuja', area:'Maitama',
+    price:150000, per:'/night', beds:1, baths:1, sqm:'55 sqm', img:'ea196b56c005.jpg', doc:'Owner title on file + shortlet permit',
+    agent:'Ngozi Eze', agency:'FCT Verified Homes', hot:false, newb:true,
+    desc:'Stylish studio-style 1-bed in Maitama with workspace, fast fibre wifi and skyline views. Perfect for consultants on short Abuja rotations. Power, water and cleaning included.' },
+  { id:'gn13', t:'1,000 sqm Plot — Katampe Extension', purpose:'land', type:'Land', city:'Abuja', area:'Katampe Extension',
+    price:45000000, per:'', beds:null, baths:null, sqm:'1,000 sqm', img:'e58ed3d27287.jpg', doc:'FCT C of O (R-of-O)',
+    agent:'Ngozi Eze', agency:'FCT Verified Homes', hot:true,
+    desc:'Full 1,000 sqm corner plot in Katampe Extension with approved layout and accessible road. FCT C of O confirmed at AGIS — ideal for a family home or duplex development.' }
+];
+
+/* ---------- state ---------- */
+const state = { purpose:'buy', city:'all', loc:'any', type:'any', max:null, savedOnly:false };
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('gn_favs') || '[]')); } catch(e) { favs = new Set(); }
+const saveFavs = () => { try { localStorage.setItem('gn_favs', JSON.stringify([...favs])); } catch(e) {} };
+
+/* ---------- budget options per purpose ---------- */
+const BUDGETS = {
+  buy:      [ ['any','Any budget'], [50000000,'Up to ₦50M'], [100000000,'Up to ₦100M'], [200000000,'Up to ₦200M'], [300000000,'Up to ₦300M'], [500000000,'Up to ₦500M'], [500000000,'₦500M+','plus'] ],
+  rent:     [ ['any','Any budget'], [1000000,'Up to ₦1M/yr'], [2000000,'Up to ₦2M/yr'], [4000000,'Up to ₦4M/yr'], [8000000,'Up to ₦8M/yr'], [15000000,'₦15M+/yr','plus'] ],
+  shortlet: [ ['any','Any budget'], [50000,'Up to ₦50k/night'], [100000,'Up to ₦100k/night'], [150000,'Up to ₦150k/night'], [250000,'₦250k+/night','plus'] ],
+  land:     [ ['any','Any budget'], [5000000,'Up to ₦5M'], [10000000,'Up to ₦10M'], [20000000,'Up to ₦20M'], [50000000,'₦50M+','plus'] ]
+};
+function buildBudget() {
+  const sel = $('#fBudget');
+  sel.innerHTML = BUDGETS[state.purpose].map(b =>
+    `<option value="${b[0]}"${b[2] ? ' data-plus="1"' : ''}>${b[1]}</option>`).join('');
+}
+function readBudget() {
+  const opt = $('#fBudget').selectedOptions[0];
+  if (!opt || opt.value === 'any') return null;
+  return { v: Number(opt.value), plus: opt.dataset.plus === '1' };
+}
+
+/* ---------- filtering & render ---------- */
+function currentList() {
+  return listings.filter(l => {
+    if (state.purpose !== l.purpose) return false;
+    if (state.savedOnly) { if (!favs.has(l.id)) return false; }
+    else if (state.city !== 'all' && l.city !== state.city) return false;
+    if (state.loc !== 'any') { const [c, a] = state.loc.split('|'); if (l.city !== c || l.area !== a) return false; }
+    if (state.type !== 'any' && l.type !== state.type) return false;
+    if (state.max) { if (state.max.plus ? l.price < state.max.v : l.price > state.max.v) return false; }
+    return true;
+  });
+}
+const heartSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.6l-1.1-1a5.5 5.5 0 0 0-7.7 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+const bedSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>';
+const bathSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>';
+const areaSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8z"/></svg>';
+const pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const shieldSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+
+function cardHTML(l) {
+  const facts = [
+    l.beds ? `<span class="m-item">${bedSvg} ${l.beds} bed${l.beds > 1 ? 's' : ''}</span>` : '',
+    l.baths ? `<span class="m-item">${bathSvg} ${l.baths} bath${l.baths > 1 ? 's' : ''}</span>` : '',
+    `<span class="m-item">${areaSvg} ${l.sqm}</span>`
+  ].join('');
+  const badges = [
+    `<span class="badge verify">${shieldSvg} Verified</span>`,
+    l.hot ? '<span class="badge hot">★ Hot deal</span>' : '',
+    l.newb ? '<span class="badge newb">New</span>' : ''
+  ].join('');
+  return `<article class="card" data-id="${l.id}" tabindex="0" aria-label="${l.t}">
+    <div class="card-media">
+      <img src="${CDN + l.img}" alt="${l.t} — ${l.area}" loading="lazy">
+      <div class="badges">${badges}</div>
+      <span class="purpose-pill">${PURPOSE_LABEL[l.purpose]}</span>
+      <button class="heart${favs.has(l.id) ? ' on' : ''}" data-heart="${l.id}" aria-label="Save ${l.t}">${heartSvg}</button>
+    </div>
+    <div class="card-body">
+      <div class="price">${NF(l.price)} <span class="per">${l.per}</span></div>
+      <h3>${l.t}</h3>
+      <div class="loc">${pinSvg} ${l.area}, ${l.city}</div>
+      <div class="meta">${facts}</div>
+      <div class="doc-row"><span>Documents checked</span><span class="doc-tag">${shieldSvg} ${l.doc}</span></div>
+    </div>
+  </article>`;
+}
+function render() {
+  const list = currentList();
+  $('#grid').innerHTML = list.map(cardHTML).join('');
+  $('#emptyState').style.display = list.length ? 'none' : 'block';
+  $('#countNote').textContent = list.length
+    ? `${list.length} verified ${PURPOSE_NAME[state.purpose]}${list.length > 1 ? 's' : ''} found`
+    : '';
+  updateFavBadge();
+}
+function updateFavBadge() {
+  const n = favs.size;
+  const b = $('#favBadge');
+  b.hidden = n === 0;
+  b.textContent = n;
+  $('#savedChip').hidden = n === 0;
+}
+function setPurpose(p) {
+  state.purpose = p;
+  $$('.tab').forEach(t => {
+    const on = t.dataset.purpose === p;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
+  });
+  buildBudget();
+  state.max = null;
+}
+function setCity(city) {
+  state.savedOnly = false;
+  state.city = city;
+  $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.city === city));
+}
+function setActiveChip(key) {
+  $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.city === key));
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function showToast(msg) {
+  $('#toastMsg').textContent = msg;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 3400);
+}
+
+/* ---------- modal ---------- */
+let currentId = null;
+function openModal(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  currentId = id;
+  $('#mImg').src = CDN + l.img;
+  $('#mImg').alt = l.t + ' — ' + l.area;
+  $('#mBadges').innerHTML = [
+    `<span class="badge verify">${shieldSvg} Verified</span>`,
+    l.hot ? '<span class="badge hot">★ Hot deal</span>' : '',
+    l.newb ? '<span class="badge newb">New</span>' : ''
+  ].join('');
+  $('#mPurpose').textContent = PURPOSE_LABEL[l.purpose];
+  $('#mPrice').textContent = NF(l.price);
+  $('#mPer').textContent = l.per;
+  $('#mTitle').textContent = l.t;
+  $('#mLoc').textContent = `${l.area}, ${l.city}`;
+  $('#mFacts').innerHTML = [
+    l.beds ? `<div class="fact">${bedSvg}<b>${l.beds}</b><span>${l.beds > 1 ? 'Bedrooms' : 'Bedroom'}</span></div>` : '<div class="fact"><b>—</b><span>Bedrooms</span></div>',
+    l.baths ? `<div class="fact">${bathSvg}<b>${l.baths}</b><span>${l.baths > 1 ? 'Bathrooms' : 'Bathroom'}</span></div>` : '<div class="fact"><b>—</b><span>Bathrooms</span></div>',
+    `<div class="fact">${areaSvg}<b>${l.sqm.replace(' sqm', '')}</b><span>Sqm</span></div>`,
+    `<div class="fact"><b style="font-size:12.5px">${l.type}</b><span>Type</span></div>`
+  ].join('');
+  $('#mDoc').textContent = l.doc;
+  $('#mDesc').textContent = l.desc;
+  const initials = l.agent.split(' ').map(w => w[0]).join('');
+  $('#mAgent').innerHTML = `
+    <div class="avatar av1">${initials}</div>
+    <div><b>${l.agent}</b><div class="ag-role">${l.agency}</div></div>
+    <span class="ag-badge">${shieldSvg} ID Verified</span>
+    <a class="btn btn-primary" style="margin-left:0" target="_blank" rel="noopener"
+       href="https://wa.me/2347000000000?text=${encodeURIComponent('Hello GreenNest, I am interested in: ' + l.t + ' (' + l.area + ', ' + l.city + ' — ' + NF(l.price) + l.per + ')')}">WhatsApp agent</a>`;
+  $('#modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  $('#modal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentId = null;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const heart = e.target.closest('[data-heart]');
+  if (heart) {
+    e.stopPropagation();
+    const id = heart.dataset.heart;
+    if (favs.has(id)) { favs.delete(id); showToast('Removed from saved properties'); }
+    else { favs.add(id); showToast('Saved — tap the ♥ in the menu to view'); }
+    saveFavs();
+    $$(`[data-heart="${id}"]`).forEach(h => h.classList.toggle('on', favs.has(id)));
+    if (state.savedOnly) render();
+    updateFavBadge();
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card) { openModal(card.dataset.id); return; }
+  const tab = e.target.closest('.tab');
+  if (tab) { setPurpose(tab.dataset.purpose); render(); return; }
+  const chip = e.target.closest('.chip');
+  if (chip) {
+    if (chip.dataset.city === 'saved') {
+      state.savedOnly = true;
+      setActiveChip('saved');
+      render();
+    } else {
+      setCity(chip.dataset.city);
+      render();
+    }
+    return;
+  }
+  const navP = e.target.closest('[data-nav-purpose]');
+  if (navP) {
+    setPurpose(navP.dataset.navPurpose);
+    state.city = 'all'; state.loc = 'any'; state.type = 'any'; state.max = null; state.savedOnly = false;
+    $('#fLoc').value = 'any'; $('#fType').value = 'any';
+    setActiveChip('all');
+    render();
+    closeDrawer();
+    return;
+  }
+  const locLink = e.target.closest('[data-loc]');
+  if (locLink) {
+    const loc = locLink.dataset.loc;
+    $('#fLoc').value = loc;
+    state.loc = loc;
+    state.city = loc.split('|')[0];
+    setActiveChip(state.city);
+    state.savedOnly = false;
+    if (!currentList().length) {
+      const p = ['buy', 'rent', 'shortlet', 'land'].find(p => {
+        const keep = state.purpose; state.purpose = p;
+        const ok = currentList().length > 0;
+        state.purpose = keep; return ok;
+      });
+      if (p) setPurpose(p);
+    }
+    render();
+    document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  if (e.target.closest('[data-close-drawer]')) closeDrawer();
+});
+$('#favBtn').addEventListener('click', () => {
+  state.savedOnly = true;
+  setActiveChip('saved');
+  render();
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+  if (!favs.size) showToast('No saved properties yet — tap the ♥ on any listing');
+});
+$('#searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  state.loc = $('#fLoc').value;
+  state.type = $('#fType').value;
+  state.max = readBudget();
+  state.savedOnly = false;
+  if (state.loc !== 'any') { state.city = state.loc.split('|')[0]; setActiveChip(state.city); }
+  else setActiveChip('all');
+  render();
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+});
+$('#resetFilters').addEventListener('click', () => {
+  setPurpose('buy');
+  state.city = 'all'; state.loc = 'any'; state.type = 'any'; state.max = null; state.savedOnly = false;
+  $('#fLoc').value = 'any'; $('#fType').value = 'any';
+  setActiveChip('all');
+  buildBudget();
+  render();
+});
+$('#modalClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('card')) openModal(e.target.dataset.id);
+});
+$('#inspectForm').addEventListener('submit', e => {
+  e.preventDefault();
+  closeModal();
+  showToast('Inspection request sent — an agent will confirm within 2 hours');
+  e.target.reset();
+});
+
+/* drawer */
+function closeDrawer() { $('#drawer').classList.remove('open'); }
+$('#menuBtn').addEventListener('click', () => $('#drawer').classList.add('open'));
+
+/* header shadow */
+window.addEventListener('scroll', () => {
+  $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
+
+/* calculator */
+function fmtCalc() {
+  const income = parseFloat($('#cIncome').value) || 0;
+  const eqPct = Math.min(Math.max(parseFloat($('#cEquity').value) || 0, 1), 90) / 100;
+  const rate = parseFloat($('#cRate').value) || 0;
+  const years = Math.max(parseInt($('#cTenure').value) || 1, 1);
+  const capM = income * 0.33;
+  const r = rate / 1200, n = years * 12;
+  let loan = r > 0 ? capM * (1 - Math.pow(1 + r, -n)) / r : capM * n;
+  if (loan < 0) loan = 0;
+  const price = eqPct < 1 ? loan / (1 - eqPct) : loan;
+  $('#rEqPct').textContent = Math.round(eqPct * 100);
+  $('#rPrice').textContent = NF(price);
+  $('#rEquity').textContent = NF(price * eqPct);
+  $('#rLoan').textContent = NF(loan);
+  $('#rMonthly').textContent = NF(capM);
+}
+['cIncome', 'cEquity', 'cRate', 'cTenure'].forEach(id => $('#' + id).addEventListener('input', fmtCalc));
+
+/* reveal on scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+$$('.rv').forEach(el => io.observe(el));
+
+/* init */
+$('#inDate').min = new Date().toISOString().slice(0, 10);
+$('#yy').textContent = new Date().getFullYear();
+buildBudget();
+render();
+fmtCalc();
+</script>
+</body>
+</html>
