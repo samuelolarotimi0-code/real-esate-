@@ -369,6 +369,175 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1FA855;display:grid;place-items:center;color:#fff;box-shadow:0 10px 26px rgba(31,168,85,.45);transition:.25s}
 .wa-float:hover{transform:scale(1.08)}
 
+/* ===== v2: accounts, dashboards & admin ===== */
+[hidden]{display:none!important}
+.btn-danger{background:#C0392B;color:#fff}
+.btn-danger:hover{background:#A93226}
+
+/* view switching */
+html{overflow-x:clip}
+body[data-view="seller"] nav.main,body[data-view="admin"] nav.main{display:none}
+.back-site{display:none!important}
+body[data-view="seller"] .back-site,body[data-view="admin"] .back-site{display:inline-flex!important}
+body[data-view="seller"] #favBtn,body[data-view="admin"] #favBtn{display:none}
+#sellerView,#adminView{display:none;padding:clamp(30px,5vw,60px) 0;min-height:78vh}
+body[data-view="seller"] #sellerView,body[data-view="admin"] #adminView{display:block}
+body[data-view="seller"] :is(.topstrip,.hero,#trust,#listings,#areas,.insights,#how,#diaspora,#mortgage,#agents,#faq,#list-property,footer.site,.wa-float),
+body[data-view="admin"] :is(.topstrip,.hero,#trust,#listings,#areas,.insights,#how,#diaspora,#mortgage,#agents,#faq,#list-property,footer.site,.wa-float){display:none!important}
+
+/* user chip */
+.userchip{position:relative}
+.uc-btn{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border:1.5px solid var(--line);border-radius:999px;background:#fff;transition:.2s;font-weight:700;font-size:13.5px}
+.uc-btn:hover{border-color:var(--green)}
+.uc-av{width:32px;height:32px;font-size:12px;border-radius:50%}
+.uc-name{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uc-btn>svg{color:var(--mut);transition:.2s}
+.userchip.open .uc-btn>svg{transform:rotate(180deg)}
+.uc-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(284px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-lg);padding:8px;z-index:80;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.userchip.open .uc-menu{opacity:1;visibility:visible;transform:none}
+.uc-head{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.uc-head b{font-size:14.5px}
+.uc-mail{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:3px}
+.uc-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;font-weight:700;font-size:14px}
+.uc-item svg{color:var(--green);flex:0 0 auto}
+.uc-item:hover{background:var(--mint);color:var(--green)}
+.uc-out{color:#C0392B}
+.uc-out svg{color:#C0392B}
+.uc-out:hover{background:#FBEEEC;color:#C0392B}
+.role-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.rp-admin{background:#FDEBD2;color:#9A5B00}
+.rp-seller{background:var(--mint);color:var(--green)}
+.rp-buyer{background:#EAF1FA;color:#1D5FA8}
+.uc-head .role-pill{margin-top:7px}
+
+/* auth modal */
+.panel-sm{max-width:480px}
+.auth-body{padding:clamp(22px,4vw,30px)}
+.auth-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;margin-bottom:16px}
+.auth-brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--green-dk));display:grid;place-items:center}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--mint);padding:4px;border-radius:12px;margin-bottom:18px}
+.atab{padding:10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mut)}
+.atab.active{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(11,138,68,.3)}
+.auth-notice{background:#FFF7E6;border:1px solid #F5DFA8;color:#7A5300;font-size:13px;font-weight:700;border-radius:11px;padding:10px 13px;margin-bottom:14px}
+.aform{display:flex;flex-direction:column;gap:13px}
+.af{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:var(--mut);letter-spacing:.02em}
+.af input,.af select,.af textarea{height:46px;border:1.5px solid var(--line);border-radius:11px;padding:0 13px;font-weight:600;font-size:14.5px;background:#fff;color:var(--ink);width:100%}
+.af textarea{height:auto;padding:11px 13px;resize:vertical;line-height:1.55}
+.af input:focus,.af select:focus,.af textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(11,138,68,.15)}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-right:46px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--mut)}
+.pw-eye:hover{background:var(--mint);color:var(--green)}
+.naira{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--mut);pointer-events:none}
+.pw-wrap:has(.naira) input{padding-left:34px}
+.arow{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:10px;flex-wrap:wrap}
+.acheck{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:600;color:var(--mut);line-height:1.5}
+.acheck input{width:16px;height:16px;accent-color:var(--green);margin-top:1px;flex:0 0 auto}
+.alink{font-weight:700;font-size:13px;color:var(--green)}
+.alink:hover{text-decoration:underline}
+.aerr{color:#C0392B;font-size:13px;font-weight:700;margin:0}
+.aerr:empty{display:none}
+.pw-rules{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:4px 0 0;padding:0}
+.pw-rules li{font-size:12px;font-weight:700;color:var(--mut);display:flex;gap:6px;align-items:center}
+.pw-rules li::before{content:'○';color:#B7C6BD}
+.pw-rules li.ok::before{content:'●';color:var(--green)}
+.pw-rules li.ok{color:var(--green)}
+.demo-fill{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);font-weight:700}
+.demo-fill button{padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:12px;color:var(--mut)}
+.demo-fill button:hover{border-color:var(--green);color:var(--green)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role-card{border:1.5px solid var(--line);border-radius:14px;padding:13px;text-align:left;transition:.2s;background:#fff}
+.role-card .rc-ico{width:34px;height:34px;border-radius:10px;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-bottom:8px}
+.role-card b{display:block;font-size:14px}
+.role-card span{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:5px;line-height:1.45}
+.role-card.active{border-color:var(--green);background:var(--mint2);box-shadow:0 0 0 3px rgba(11,138,68,.12)}
+.ef-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* dashboards */
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.dash-head h1{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.02em;margin:8px 0 4px;font-weight:800}
+.dash-sub{color:var(--mut);font-weight:600;margin:0;font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh-sm)}
+.stat b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:-.02em}
+.stat.warn b{color:#B47700}
+.stat span{font-size:12.5px;color:var(--mut);font-weight:700}
+.lrow{display:grid;grid-template-columns:86px minmax(0,1.5fr) auto auto auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;transition:.2s}
+.lrow:hover{box-shadow:var(--sh-sm);border-color:#BFE3CE}
+.lrow img{width:86px;height:64px;object-fit:cover;border-radius:11px}
+.lrow h3{font-size:14.5px;font-weight:800;margin:0 0 3px;line-height:1.3}
+.lrow .lprice{font-weight:800;color:var(--green);font-size:17px}
+.lrow .per{font-size:12px;color:var(--mut);font-weight:600}
+.lrow .lviews{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
+.stpill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.stpill i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.st-pub{background:var(--mint);color:var(--green)}.st-pub i{background:var(--green)}
+.st-pen{background:#FFF4DC;color:#9A6B00}.st-pen i{background:#E0A100}
+.st-uo{background:#EAF1FA;color:#1D5FA8}.st-uo i{background:#1D5FA8}
+.st-hid{background:#EEF1EF;color:#64756B}.st-hid i{background:#8CA095}
+.activity{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:26px}
+.activity h3{margin:0 0 6px;font-size:15.5px;font-weight:800}
+.activity ul{list-style:none;margin:0;padding:0}
+.activity li{display:flex;gap:11px;padding:10px 0;border-top:1px dashed var(--line);font-size:13.5px;font-weight:600;color:var(--mut);align-items:baseline}
+.activity li:first-child{border-top:0}
+.activity li b{color:var(--ink)}
+.activity li .atime{margin-left:auto;font-size:12px;color:#8AA294;white-space:nowrap;font-weight:700}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+.tbl th{text-align:left;padding:12px 14px;background:var(--mint2);color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .t-title{display:flex;align-items:center;gap:10px;font-weight:700}
+.tbl .t-title img{width:52px;height:40px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+.tbl select{height:36px;border:1.5px solid var(--line);border-radius:9px;padding:0 8px;font-weight:700;font-size:12.5px;background:#fff}
+.tbl .price{font-size:14.5px}
+.tbl .per{font-size:11px;color:var(--mut);font-weight:600}
+.tgl{padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);font-size:12px;font-weight:800;background:#fff;color:var(--mut)}
+.tgl.on{background:var(--mint);border-color:var(--green);color:var(--green)}
+.tgl.on-amber{background:#FFF4DC;border-color:#E0A100;color:#9A6B00}
+.tdel{color:#C0392B;font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:9px}
+.tdel:hover{background:#FBEEEC}
+.atabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.atab2{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13.5px;color:var(--mut)}
+.atab2.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.badge.uo{background:rgba(255,255,255,.95);color:#1D5FA8;box-shadow:var(--sh-sm)}
+.badge.cut{background:#FDEBD2;color:#9A5B00}
+
+/* edit/add modals */
+.em-loc{color:var(--mut);font-weight:600;font-size:13.5px;margin:0 0 16px}
+.hint{font-size:12px;color:#7B8F82;font-weight:600;margin-top:5px}
+.em-locked{display:flex;gap:9px;align-items:flex-start;background:var(--mint2);border:1px dashed var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:600;color:var(--mut);line-height:1.5}
+.em-locked svg{flex:0 0 auto;margin-top:1px;color:var(--green)}
+.em-history{border-top:1px dashed var(--line);padding-top:13px}
+.em-history b{font-size:13px}
+.em-history ul{list-style:none;margin:8px 0 0;padding:0}
+.em-history li{font-size:12.8px;color:var(--mut);font-weight:600;padding:5px 0;display:flex;justify-content:space-between;gap:10px}
+.cf-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.cf-title{margin:0 0 8px;font-size:18px;font-weight:800}
+.cf-body{color:var(--mut);font-size:14px;line-height:1.6;margin:0 0 18px}
+
+/* drawer account block */
+.dauth{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dauth button{padding:11px 12px;border-radius:11px;font-weight:700;font-size:14.5px;text-align:left;display:flex;gap:10px;align-items:center}
+.dauth button:hover{background:var(--mint);color:var(--green)}
+.dauth button svg{color:var(--green)}
+.da-user{font-size:12.5px;color:var(--mut);padding:4px 12px 8px;font-weight:700;line-height:1.5}
+.da-user .role-pill{margin-left:4px}
+
+@media(max-width:880px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+  .lrow{grid-template-columns:72px minmax(0,1fr);row-gap:10px}
+  .lrow img{width:72px;height:56px}
+  .lcell-price,.lcell-status,.lcell-act{grid-column:2}
+}
+@media(max-width:520px){
+  .roles{grid-template-columns:1fr}
+  .pw-rules{grid-template-columns:1fr}
+  .ef-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .lrow img{width:60px;height:48px}
+}
+
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -418,7 +587,23 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.6l-1.1-1a5.5 5.5 0 0 0-7.7 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
         <span class="fbadge" id="favBadge" hidden>0</span>
       </button>
-      <a href="#list-property" class="btn btn-primary">Post a Listing</a>
+      <a class="btn btn-line back-site" href="#top">← Back to site</a>
+      <button class="btn btn-line" id="signBtn" hidden>Sign in</button>
+      <div class="userchip" id="userChip" hidden>
+        <button class="uc-btn" id="userBtn" aria-label="Account menu">
+          <span class="avatar av1 uc-av" id="ucAv"></span>
+          <span class="uc-name" id="ucName"></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="uc-menu" id="ucMenu">
+          <div class="uc-head"><b id="ucName2"></b><span class="role-pill" id="ucRole"></span><div class="uc-mail" id="ucEmail"></div></div>
+          <button class="uc-item" id="ucDash" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span id="ucDashLabel">Seller dashboard</span></button>
+          <button class="uc-item" id="ucSaved"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.6l-1.1-1a5.5 5.5 0 0 0-7.7 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Saved properties</span></button>
+          <button class="uc-item" id="ucUpgrade" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2H3v9.6l9.4 9.4a2 2 0 0 0 2.8 0l6.8-6.8a2 2 0 0 0 0-2.8L12.6 2z"/><circle cx="7.5" cy="7.5" r="1.6"/></svg><span>Switch to selling</span></button>
+          <button class="uc-item uc-out" id="ucSignOut"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Sign out</span></button>
+        </div>
+      </div>
+      <a href="#list-property" class="btn btn-primary" id="postBtn">Post a Listing</a>
       <button class="icon-btn hamb" id="menuBtn" aria-label="Open menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -431,6 +616,7 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
   <div class="dk" data-close-drawer></div>
   <div class="sheet" role="dialog" aria-label="Menu">
     <button class="icon-btn dclose" data-close-drawer aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dauth" id="drawerAuth"></div>
     <a href="#listings" data-nav-purpose="buy">Buy</a>
     <a href="#listings" data-nav-purpose="rent">Rent</a>
     <a href="#listings" data-nav-purpose="shortlet">Shortlet</a>
@@ -796,7 +982,7 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
         <p>Reach serious buyers and tenants across Nigeria and the diaspora. Our team checks your documents first, so your listing arrives with trust already built in.</p>
       </div>
       <div class="cta-actions">
-        <a href="https://wa.me/2347000000000?text=Hello%20GreenNest%2C%20I%20want%20to%20list%20my%20property." class="btn btn-gold btn-lg" target="_blank" rel="noopener">Create free agent account</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-signup>Create free seller account</button>
         <a href="#faq" class="btn btn-ghost btn-lg">How verification works</a>
       </div>
     </div>
@@ -833,7 +1019,7 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
         <div class="f-links">
           <a href="#trust">Why GreenNest</a>
           <a href="#agents">Verified agents</a>
-          <a href="#list-property">Become an agent</a>
+          <a href="#list-property" data-open-signup>Become an agent</a>
           <a href="#diaspora">Diaspora services</a>
           <a href="#faq">Help centre</a>
         </div>
@@ -854,6 +1040,58 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
     </div>
   </div>
 </footer>
+
+<!-- seller dashboard -->
+<section id="sellerView" aria-label="Seller dashboard">
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Seller dashboard</span>
+        <h1 id="slHello">Welcome back</h1>
+        <p class="dash-sub" id="slSub"></p>
+      </div>
+      <button class="btn btn-primary" data-add>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add listing
+      </button>
+    </div>
+    <div class="stats" id="slStats"></div>
+    <div id="slRows"></div>
+    <div class="empty" id="slEmpty">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9DB8A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+      <h3>No listings yet</h3>
+      <p>Add your first property — GreenNest reviews the documents, then it goes live to buyers across Nigeria.</p>
+      <button class="btn btn-primary" data-add>Add your first listing</button>
+    </div>
+    <div class="activity">
+      <h3>Recent activity</h3>
+      <ul id="slLog"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- admin panel -->
+<section id="adminView" aria-label="Admin panel">
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Admin panel</span>
+        <h1>Platform control</h1>
+        <p class="dash-sub">Approve new listings, verify documents and manage every account on GreenNest.</p>
+      </div>
+      <button class="btn btn-line" id="resetDemo">Reset demo data</button>
+    </div>
+    <div class="stats" id="adStats"></div>
+    <div class="atabs" role="group" aria-label="Admin sections">
+      <button class="atab2 active" data-atab2="listings">Listings</button>
+      <button class="atab2" data-atab2="users">Accounts</button>
+      <button class="atab2" data-atab2="activity">Activity log</button>
+    </div>
+    <div id="adListings"></div>
+    <div id="adUsers" style="display:none"></div>
+    <div id="adActivity" style="display:none"></div>
+  </div>
+</section>
 
 <!-- listing modal -->
 <div class="m-back" id="modal" role="dialog" aria-modal="true" aria-label="Property details">
@@ -890,6 +1128,218 @@ footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.1
 <a class="wa-float" href="https://wa.me/2347000000000?text=Hello%20GreenNest!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 9.2c.3 2.2 2.6 4.4 4.9 4.9l1-1.2 1.9.9c-.2 1.2-1 1.7-2.2 1.5-3-.5-5.9-3.3-6.4-6.3-.2-1.2.3-2 1.5-2.2l.9 1.9-1.1 1z" fill="#fff" stroke="none"/></svg>
 </a>
+
+<!-- sign in / sign up modal -->
+<div class="m-back" id="authModal" role="dialog" aria-modal="true" aria-label="Sign in or create an account">
+  <div class="panel panel-sm">
+    <button class="m-close" data-close-auth aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="auth-body">
+      <div class="auth-brand"><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2.5 11h2.6v9h5.4v-6h3v6h5.4v-9h2.6L12 3z"/></svg></span> Green<b style="color:var(--green)">Nest</b></div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="atab active" data-atab="signin">Sign in</button>
+        <button type="button" class="atab" data-atab="signup">Create account</button>
+      </div>
+      <p class="auth-notice" id="authNotice" hidden></p>
+      <form id="signinForm" class="aform" novalidate>
+        <label class="af">Email address
+          <input type="email" id="siEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="af">Password
+          <span class="pw-wrap">
+            <input type="password" id="siPass" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="pw-eye" data-eye="siPass" aria-label="Show password"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </span>
+        </label>
+        <div class="arow">
+          <label class="acheck"><input type="checkbox" id="siRemember" checked> Remember me</label>
+          <button type="button" class="alink" id="forgotLink">Forgot password?</button>
+        </div>
+        <p class="aerr" id="siErr"></p>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Sign in</button>
+      </form>
+      <div class="demo-fill">
+        <span>Demo accounts:</span>
+        <button type="button" data-demo="admin@greennest.ng|Admin@2026">Admin</button>
+        <button type="button" data-demo="tunde@greennest.ng|Seller@2026">Seller</button>
+        <button type="button" data-demo="chidi@gmail.com|Buyer@2026">Buyer</button>
+      </div>
+      <form id="signupForm" class="aform" hidden novalidate>
+        <div class="roles" role="group" aria-label="Account type">
+          <button type="button" class="role-card active" data-role="buyer">
+            <span class="rc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
+            <b>Buyer</b><span>Browse, save properties and book free inspections.</span>
+          </button>
+          <button type="button" class="role-card" data-role="seller">
+            <span class="rc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2H3v9.6l9.4 9.4a2 2 0 0 0 2.8 0l6.8-6.8a2 2 0 0 0 0-2.8L12.6 2z"/><circle cx="7.5" cy="7.5" r="1.6"/></svg></span>
+            <b>Seller / Agent</b><span>List properties, edit prices and availability anytime.</span>
+          </button>
+        </div>
+        <label class="af">Full name
+          <input id="suName" autocomplete="name" placeholder="e.g. Adaeze Nwosu" required>
+        </label>
+        <label class="af">Email address
+          <input type="email" id="suEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <div class="ef-grid">
+          <label class="af">Phone / WhatsApp
+            <input type="tel" id="suPhone" autocomplete="tel" placeholder="+234 …" required>
+          </label>
+          <label class="af" id="suNinWrap" hidden>NIN (ID verification)
+            <input id="suNin" inputmode="numeric" placeholder="11 digits">
+          </label>
+        </div>
+        <label class="af" id="suAgencyWrap" hidden>Agency / company (optional)
+          <input id="suAgency" placeholder="e.g. Mainland Homes Ltd">
+        </label>
+        <label class="af">Password
+          <span class="pw-wrap">
+            <input type="password" id="suPass" autocomplete="new-password" required>
+            <button type="button" class="pw-eye" data-eye="suPass" aria-label="Show password"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </span>
+          <ul class="pw-rules" id="pwRules">
+            <li data-rule="len">8+ characters</li>
+            <li data-rule="up">An uppercase letter</li>
+            <li data-rule="low">A lowercase letter</li>
+            <li data-rule="num">A number</li>
+            <li data-rule="sp">A symbol (!@#$…)</li>
+          </ul>
+        </label>
+        <label class="acheck"><input type="checkbox" id="suTerms"> I agree to honest listings — GreenNest verifies documents before a property goes live, and inspection is always free.</label>
+        <p class="aerr" id="suErr"></p>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Create account</button>
+      </form>
+      <p class="hint" style="text-align:center;margin:14px 0 0">Demo build — accounts live only in your browser's storage.</p>
+    </div>
+  </div>
+</div>
+
+<!-- edit listing modal -->
+<div class="m-back" id="editModal" role="dialog" aria-modal="true" aria-label="Edit listing">
+  <div class="panel panel-sm">
+    <button class="m-close" data-close-edit aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="auth-body">
+      <span class="eyebrow" id="emPurpose"></span>
+      <h3 style="margin:8px 0 4px;font-size:20px;letter-spacing:-.01em" id="emTitle"></h3>
+      <p class="em-loc" id="emLoc"></p>
+      <form id="editForm" class="aform" novalidate>
+        <label class="af">Asking price
+          <span class="pw-wrap">
+            <span class="naira">₦</span>
+            <input type="number" id="emPrice" min="100000" step="50000" inputmode="numeric" required>
+          </span>
+          <span class="hint" id="emRange"></span>
+        </label>
+        <div class="ef-grid">
+          <label class="af">Status
+            <select id="emStatus"></select>
+          </label>
+          <label class="af">Contact phone / WhatsApp
+            <input type="tel" id="emPhone" placeholder="+234 …">
+          </label>
+        </div>
+        <label class="af">Description
+          <textarea id="emDesc" rows="4" maxlength="500"></textarea>
+          <span class="hint"><span id="emDescCount">0</span>/500 — buyers read this first</span>
+        </label>
+        <div class="em-locked">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Title, location, type and documents are locked — only GreenNest admins can change verified facts. <button type="button" class="alink" id="emContactAdmin">Request a change</button></span>
+        </div>
+        <div class="em-history" id="emHistoryWrap" style="display:none">
+          <b>Price history</b>
+          <ul id="emHistory"></ul>
+        </div>
+        <p class="aerr" id="emErr"></p>
+        <div class="cf-actions">
+          <button type="button" class="btn btn-line" data-close-edit>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- add listing modal -->
+<div class="m-back" id="addModal" role="dialog" aria-modal="true" aria-label="Add a listing">
+  <div class="panel panel-sm">
+    <button class="m-close" data-close-add aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="auth-body">
+      <span class="eyebrow"><span class="dot"></span> New listing</span>
+      <h3 style="margin:8px 0 4px;font-size:20px;letter-spacing:-.01em">Add a property</h3>
+      <p class="em-loc">Goes live after GreenNest verifies your documents — usually within 24 hours.</p>
+      <form id="addForm" class="aform" novalidate>
+        <div class="ef-grid">
+          <label class="af">Purpose
+            <select id="adPurpose">
+              <option value="buy">For sale</option>
+              <option value="rent">For rent</option>
+              <option value="shortlet">Shortlet</option>
+              <option value="land">Land</option>
+            </select>
+          </label>
+          <label class="af">Property type
+            <select id="adType">
+              <option>Duplex</option><option>Flat / Apartment</option><option>Bungalow</option>
+              <option>Terrace</option><option>Land</option><option>Shortlet</option>
+            </select>
+          </label>
+        </div>
+        <label class="af">Listing title
+          <input id="adTitle" placeholder="e.g. 4-Bedroom Detached Duplex + BQ" required>
+        </label>
+        <div class="ef-grid">
+          <label class="af">City
+            <select id="adCity"><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option></select>
+          </label>
+          <label class="af">Area / neighbourhood
+            <input id="adArea" placeholder="e.g. Lekki Phase 1" required>
+          </label>
+        </div>
+        <label class="af">Asking price
+          <span class="pw-wrap">
+            <span class="naira">₦</span>
+            <input type="number" id="adPrice" min="100000" step="50000" inputmode="numeric" required>
+          </span>
+          <span class="hint" id="adPerHint">total price</span>
+        </label>
+        <div class="ef-grid">
+          <label class="af">Bedrooms
+            <input type="number" id="adBeds" min="0" placeholder="e.g. 4">
+          </label>
+          <label class="af">Bathrooms
+            <input type="number" id="adBaths" min="0" placeholder="e.g. 5">
+          </label>
+        </div>
+        <label class="af">Size
+          <input id="adSqm" inputmode="numeric" placeholder="e.g. 450 sqm">
+        </label>
+        <label class="af">Description
+          <textarea id="adDesc" rows="4" maxlength="500" placeholder="What makes this property worth inspecting?"></textarea>
+        </label>
+        <p class="aerr" id="adErr"></p>
+        <div class="cf-actions">
+          <button type="button" class="btn btn-line" data-close-add>Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit for review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="m-back" id="confirmModal" role="dialog" aria-modal="true" aria-label="Confirm action">
+  <div class="panel panel-sm">
+    <div class="auth-body">
+      <h3 class="cf-title" id="cfTitle"></h3>
+      <p class="cf-body" id="cfBody"></p>
+      <div class="cf-actions">
+        <button type="button" class="btn btn-line" id="cfNo">Cancel</button>
+        <button type="button" class="btn btn-primary" id="cfYes">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ================= GreenNest — front-end demo logic ================= */
 const $ = s => document.querySelector(s);
@@ -900,7 +1350,7 @@ const PURPOSE_LABEL = { buy: 'For Sale', rent: 'For Rent', shortlet: 'Shortlet',
 const PURPOSE_NAME  = { buy: 'property', rent: 'rental', shortlet: 'shortlet', land: 'land listing' };
 
 /* ---------- listings data (sample) ---------- */
-const listings = [
+const DEFAULT_LISTINGS = [
   { id:'gn1', t:'4-Bedroom Fully Detached Duplex + BQ', purpose:'buy', type:'Duplex', city:'Lagos', area:'Lekki Phase 1',
     price:285000000, per:'', beds:4, baths:6, sqm:'680 sqm', img:'2f8d2b69d9e8.jpg', doc:"C of O + Governor's Consent",
     agent:'Amaka Obi', agency:'GreenNest Lekki', hot:true,
@@ -982,6 +1432,7 @@ function readBudget() {
 /* ---------- filtering & render ---------- */
 function currentList() {
   return listings.filter(l => {
+    if (l.status === 'pending' || l.status === 'hidden') return false;
     if (state.purpose !== l.purpose) return false;
     if (state.savedOnly) { if (!favs.has(l.id)) return false; }
     else if (state.city !== 'all' && l.city !== state.city) return false;
@@ -1004,8 +1455,12 @@ function cardHTML(l) {
     l.baths ? `<span class="m-item">${bathSvg} ${l.baths} bath${l.baths > 1 ? 's' : ''}</span>` : '',
     `<span class="m-item">${areaSvg} ${l.sqm}</span>`
   ].join('');
+  const cuts = (l.history || []).filter(h => h.field === 'price');
+  const lastCut = cuts.length ? cuts[cuts.length - 1] : null;
   const badges = [
-    `<span class="badge verify">${shieldSvg} Verified</span>`,
+    l.verified === false ? '' : `<span class="badge verify">${shieldSvg} Verified</span>`,
+    l.status === 'under-offer' ? '<span class="badge uo">Under Offer</span>' : '',
+    lastCut && lastCut.to < lastCut.from ? '<span class="badge cut">▼ Price cut</span>' : '',
     l.hot ? '<span class="badge hot">★ Hot deal</span>' : '',
     l.newb ? '<span class="badge newb">New</span>' : ''
   ].join('');
@@ -1078,7 +1533,8 @@ function openModal(id) {
   $('#mImg').src = CDN + l.img;
   $('#mImg').alt = l.t + ' — ' + l.area;
   $('#mBadges').innerHTML = [
-    `<span class="badge verify">${shieldSvg} Verified</span>`,
+    l.verified === false ? '' : `<span class="badge verify">${shieldSvg} Verified</span>`,
+    l.status === 'under-offer' ? '<span class="badge uo">Under Offer</span>' : '',
     l.hot ? '<span class="badge hot">★ Hot deal</span>' : '',
     l.newb ? '<span class="badge newb">New</span>' : ''
   ].join('');
@@ -1096,12 +1552,13 @@ function openModal(id) {
   $('#mDoc').textContent = l.doc;
   $('#mDesc').textContent = l.desc;
   const initials = l.agent.split(' ').map(w => w[0]).join('');
+  const waPhone = (l.phone || '+234 700 000 0000').replace(/\D/g, '');
   $('#mAgent').innerHTML = `
     <div class="avatar av1">${initials}</div>
-    <div><b>${l.agent}</b><div class="ag-role">${l.agency}</div></div>
+    <div><b>${l.agent}</b><div class="ag-role">${l.agency}${l.phone ? ' · ' + l.phone : ''}</div></div>
     <span class="ag-badge">${shieldSvg} ID Verified</span>
     <a class="btn btn-primary" style="margin-left:0" target="_blank" rel="noopener"
-       href="https://wa.me/2347000000000?text=${encodeURIComponent('Hello GreenNest, I am interested in: ' + l.t + ' (' + l.area + ', ' + l.city + ' — ' + NF(l.price) + l.per + ')')}">WhatsApp agent</a>`;
+       href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hello GreenNest, I am interested in: ' + l.t + ' (' + l.area + ', ' + l.city + ' — ' + NF(l.price) + l.per + ')')}">WhatsApp agent</a>`;
   $('#modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -1246,12 +1703,712 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 $$('.rv').forEach(el => io.observe(el));
 
+/* ================= v2 core: accounts, sessions & listing store ================= */
+const LS = { users: 'gn_users_v1', session: 'gn_session_v1', listings: 'gn_listings_v1', audit: 'gn_audit_v1' };
+const jget = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? f : v; } catch (err) { return f; } };
+const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (err) {} };
+
+const AGENT_PHONES = { 'Amaka Obi': '+234 803 456 7890', 'Tunde Bakare': '+234 801 234 5678', 'Ngozi Eze': '+234 805 678 9012', 'Emeka Duru': '+234 807 890 1234' };
+const DEMO = [
+  { name: 'GreenNest Admin', email: 'admin@greennest.ng', pw: 'Admin@2026', role: 'admin', phone: '+234 700 000 0000', agency: 'GreenNest Properties Ltd', joined: '2026-01-12' },
+  { name: 'Tunde Bakare', email: 'tunde@greennest.ng', pw: 'Seller@2026', role: 'seller', phone: '+234 801 234 5678', agency: 'Mainland Homes Ltd', nin: '01234567891', joined: '2026-02-03' },
+  { name: 'Chidi Okafor', email: 'chidi@gmail.com', pw: 'Buyer@2026', role: 'buyer', phone: '+234 802 555 0199', joined: '2026-03-14' }
+];
+
+let users = jget(LS.users, null);
+const saveUsers = () => jset(LS.users, users);
+
+let listings = jget(LS.listings, null);
+if (!Array.isArray(listings)) {
+  listings = DEFAULT_LISTINGS.map(l => ({
+    ...l,
+    owner: l.agent === 'Tunde Bakare' ? 'tunde@greennest.ng' : 'platform@greennest.ng',
+    status: 'published', history: [], verified: true,
+    phone: AGENT_PHONES[l.agent] || '+234 700 000 0000',
+    views: 140 + Math.floor(Math.random() * 700)
+  }));
+  jset(LS.listings, listings);
+}
+const saveListings = () => jset(LS.listings, listings);
+
+let audit = jget(LS.audit, []);
+const logAudit = (actor, action, detail = '') => {
+  audit.unshift({ at: Date.now(), actor, action, detail });
+  audit = audit.slice(0, 250);
+  jset(LS.audit, audit);
+};
+
+async function hashPw(pw) {
+  const salted = 'greennest::' + pw;
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+    return 'sha:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (err) {
+    let h = 5381;
+    for (const ch of salted) h = ((h * 33) + ch.charCodeAt(0)) >>> 0;
+    return 'djb2:' + h.toString(16);
+  }
+}
+
+const Auth = {
+  user: null,
+  async init() {
+    if (!Array.isArray(users)) {
+      users = [];
+      for (const d of DEMO) {
+        users.push({ id: 'u-' + Math.random().toString(36).slice(2, 9), name: d.name, email: d.email, phone: d.phone, nin: d.nin || '', agency: d.agency || '', role: d.role, pass: await hashPw(d.pw), joined: d.joined, active: true, verified: true });
+      }
+      saveUsers();
+    }
+    let s = jget(LS.session, null);
+    if (!s) { try { s = JSON.parse(sessionStorage.getItem(LS.session)); } catch (err) {} }
+    if (s && s.uid) {
+      const u = users.find(x => x.id === s.uid);
+      if (u && u.active) this.user = u;
+      else { localStorage.removeItem(LS.session); sessionStorage.removeItem(LS.session); }
+    }
+  },
+  async login(email, password, remember) {
+    email = (email || '').trim().toLowerCase();
+    const u = users.find(x => x.email === email);
+    if (!u) throw new Error('No account found with that email');
+    if (!u.active) throw new Error('This account has been deactivated — contact GreenNest support');
+    if (u.pass !== await hashPw(password)) throw new Error('Incorrect password');
+    const s = { uid: u.id, at: Date.now() };
+    if (remember) { jset(LS.session, s); sessionStorage.removeItem(LS.session); }
+    else { sessionStorage.setItem(LS.session, JSON.stringify(s)); localStorage.removeItem(LS.session); }
+    this.user = u;
+    logAudit(u.name, 'Signed in', u.role + ' account');
+    return u;
+  },
+  async register(d) {
+    const email = d.email.trim().toLowerCase();
+    if (users.some(x => x.email === email)) throw new Error('An account with this email already exists — try signing in');
+    const u = { id: 'u-' + Date.now().toString(36), name: d.name.trim(), email, phone: (d.phone || '').trim(), nin: (d.nin || '').trim(), agency: (d.agency || '').trim(), role: d.role, pass: await hashPw(d.password), joined: new Date().toISOString().slice(0, 10), active: true, verified: d.role !== 'seller' };
+    users.push(u);
+    saveUsers();
+    logAudit(u.name, 'Account created', u.role + ' account · ' + email);
+    jset(LS.session, { uid: u.id, at: Date.now() });
+    this.user = u;
+    return u;
+  },
+  upgrade() {
+    if (!this.user || this.user.role !== 'buyer') return;
+    this.user.role = 'seller';
+    saveUsers();
+    logAudit(this.user.name, 'Upgraded to seller account', this.user.email);
+  },
+  logout() {
+    if (this.user) logAudit(this.user.name, 'Signed out', this.user.email);
+    this.user = null;
+    localStorage.removeItem(LS.session);
+    sessionStorage.removeItem(LS.session);
+  }
+};
+
+const STATUS = {
+  'published': { label: 'Published', cls: 'st-pub' },
+  'pending': { label: 'Pending review', cls: 'st-pen' },
+  'under-offer': { label: 'Under Offer', cls: 'st-uo' },
+  'hidden': { label: 'Hidden', cls: 'st-hid' }
+};
+
+function timeAgo(ts) {
+  const d = Math.floor((Date.now() - ts) / 1000);
+  if (d < 60) return 'just now';
+  if (d < 3600) return Math.floor(d / 60) + 'm ago';
+  if (d < 86400) return Math.floor(d / 3600) + 'h ago';
+  if (d < 604800) return Math.floor(d / 86400) + 'd ago';
+  return new Date(ts).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/* ================= v2 UI: router, auth, seller & admin ================= */
+const IC = {
+  user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  tag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2H3v9.6l9.4 9.4a2 2 0 0 0 2.8 0l6.8-6.8a2 2 0 0 0 0-2.8L12.6 2z"/><circle cx="7.5" cy="7.5" r="1.6"/></svg>',
+  grid: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  out: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>',
+  heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.6l-1.1-1a5.5 5.5 0 0 0-7.7 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'
+};
+
+/* ----- router ----- */
+let currentView = 'buyer';
+function showView(v) {
+  currentView = v;
+  document.body.dataset.view = v;
+  if (v === 'seller') renderSeller();
+  if (v === 'admin') renderAdmin();
+}
+function guardView(v) {
+  const u = Auth.user;
+  if (v === 'seller') {
+    if (!u) { openAuth('signin', 'Sign in to manage your listings'); return false; }
+    if (u.role === 'buyer') { openAuth('signup', 'Create a seller account to list and manage properties', 'seller'); return false; }
+    return true;
+  }
+  if (v === 'admin') {
+    if (!u || u.role !== 'admin') { openAuth('signin', 'Admin access — sign in with an admin account'); return false; }
+    return true;
+  }
+  return true;
+}
+function onHash() {
+  const h = location.hash;
+  if (h === '#seller' || h === '#admin') {
+    const v = h.slice(1);
+    if (guardView(v)) { showView(v); return; }
+    try { history.replaceState(null, '', location.pathname + location.search + '#top'); } catch (err) {}
+    currentView = 'buyer';
+    document.body.dataset.view = 'buyer';
+    return;
+  }
+  if (currentView !== 'buyer') {
+    showView('buyer');
+    if (h.length > 1) {
+      const el = document.getElementById(h.slice(1));
+      if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth' }));
+    }
+  }
+}
+window.addEventListener('hashchange', onHash);
+function goView(v) {
+  if (v === 'buyer') {
+    location.hash = '#top';
+    showView('buyer');
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (!guardView(v)) return;
+  if (location.hash === '#' + v) showView(v);
+  else location.hash = '#' + v;
+}
+
+/* ----- auth modal ----- */
+function openAuth(tab = 'signin', notice = '', role = 'buyer') {
+  $('#authModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const n = $('#authNotice');
+  n.hidden = !notice;
+  n.textContent = notice;
+  switchAuthTab(tab);
+  if (tab === 'signup') setSignupRole(role);
+  $('#siErr').textContent = '';
+  $('#suErr').textContent = '';
+}
+function closeAuth() {
+  $('#authModal').classList.remove('open');
+  syncOverlay();
+}
+function switchAuthTab(tab) {
+  $$('.atab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
+  $('#signinForm').hidden = tab !== 'signin';
+  $('#signupForm').hidden = tab !== 'signup';
+  $('#siErr').textContent = '';
+  $('#suErr').textContent = '';
+}
+let signupRole = 'buyer';
+function setSignupRole(r) {
+  signupRole = r;
+  $$('.role-card').forEach(c => c.classList.toggle('active', c.dataset.role === r));
+  $('#suNinWrap').hidden = r !== 'seller';
+  $('#suAgencyWrap').hidden = r !== 'seller';
+}
+const PW_RULES = {
+  len: p => p.length >= 8,
+  up: p => /[A-Z]/.test(p),
+  low: p => /[a-z]/.test(p),
+  num: p => /\d/.test(p),
+  sp: p => /[^A-Za-z0-9]/.test(p)
+};
+function pwFeedback() {
+  const p = $('#suPass').value;
+  let all = true;
+  $$('#pwRules li').forEach(li => {
+    const ok = PW_RULES[li.dataset.rule](p);
+    li.classList.toggle('ok', ok);
+    if (!ok) all = false;
+  });
+  return all;
+}
+$('#suPass').addEventListener('input', pwFeedback);
+
+$('#signinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#siErr');
+  err.textContent = '';
+  const email = $('#siEmail').value.trim();
+  const pass = $('#siPass').value;
+  if (!email || !pass) { err.textContent = 'Enter your email and password'; return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true;
+  try {
+    const u = await Auth.login(email, pass, $('#siRemember').checked);
+    closeAuth();
+    updateAuthUI();
+    showToast('Welcome back, ' + u.name.split(' ')[0]);
+    if (u.role === 'admin') goView('admin');
+    else if (u.role === 'seller') goView('seller');
+  } catch (ex) { err.textContent = ex.message; }
+  btn.disabled = false;
+});
+
+$('#signupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#suErr');
+  err.textContent = '';
+  const name = $('#suName').value.trim();
+  const email = $('#suEmail').value.trim();
+  const phone = $('#suPhone').value.trim();
+  if (name.length < 2) { err.textContent = 'Enter your full name'; return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Enter a valid email address'; return; }
+  if (phone.replace(/\D/g, '').length < 7) { err.textContent = 'Enter a valid phone / WhatsApp number'; return; }
+  if (!pwFeedback()) { err.textContent = 'Password does not meet the rules above'; return; }
+  if (!$('#suTerms').checked) { err.textContent = 'Please confirm you agree to honest listings'; return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true;
+  try {
+    const u = await Auth.register({ name, email, phone, nin: $('#suNin').value, agency: $('#suAgency').value, role: signupRole, password: $('#suPass').value });
+    closeAuth();
+    updateAuthUI();
+    if (u.role === 'seller') { showToast('Seller account created — add your first listing'); goView('seller'); }
+    else showToast('Account created — welcome to GreenNest');
+  } catch (ex) { err.textContent = ex.message; }
+  btn.disabled = false;
+});
+
+/* ----- session UI ----- */
+function updateAuthUI() {
+  const u = Auth.user;
+  $('#signBtn').hidden = !!u;
+  $('#userChip').hidden = !u;
+  $('#userChip').classList.remove('open');
+  if (!u) {
+    $('#drawerAuth').innerHTML =
+      '<span class="da-user">New to GreenNest?</span>' +
+      '<button type="button" data-open-auth>' + IC.user + ' Sign in</button>' +
+      '<button type="button" data-open-signup>' + IC.tag + ' Create seller account</button>';
+    return;
+  }
+  const first = u.name.split(' ')[0];
+  const roleLabel = u.role === 'admin' ? 'Platform admin' : (u.role === 'seller' ? 'Seller / Agent' : 'Buyer');
+  $('#ucAv').textContent = u.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  $('#ucName').textContent = first;
+  $('#ucName2').textContent = u.name;
+  $('#ucEmail').textContent = u.email;
+  const rp = $('#ucRole');
+  rp.textContent = roleLabel;
+  rp.className = 'role-pill rp-' + u.role;
+  $('#ucDash').hidden = u.role === 'buyer';
+  $('#ucDashLabel').textContent = u.role === 'admin' ? 'Admin panel' : 'Seller dashboard';
+  $('#ucUpgrade').hidden = u.role !== 'buyer';
+  $('#drawerAuth').innerHTML =
+    '<span class="da-user">Signed in as<br><b>' + u.name + '</b> <span class="role-pill rp-' + u.role + '">' + roleLabel + '</span></span>' +
+    (u.role === 'buyer' ? '' : '<button type="button" data-go-view="' + (u.role === 'admin' ? 'admin' : 'seller') + '">' + IC.grid + ' ' + (u.role === 'admin' ? 'Admin panel' : 'Seller dashboard') + '</button>') +
+    '<button type="button" data-uc-saved>' + IC.heart + ' Saved properties</button>' +
+    (u.role === 'buyer' ? '<button type="button" data-upgrade>' + IC.tag + ' Switch to selling</button>' : '') +
+    '<button type="button" data-signout>' + IC.out + ' Sign out</button>';
+}
+function closeUserMenu() { $('#userChip').classList.remove('open'); }
+function signOut() {
+  Auth.logout();
+  updateAuthUI();
+  goView('buyer');
+  showToast('You have been signed out');
+}
+function doUpgrade() {
+  askConfirm('Switch to selling?',
+    'Turn this account into a seller account? You keep your saved properties and gain the seller dashboard — list properties and edit prices anytime.',
+    'Upgrade account', false, () => {
+      Auth.upgrade();
+      updateAuthUI();
+      showToast('You are now a seller — welcome to the dashboard');
+      goView('seller');
+    });
+}
+function goBuyerSaved() {
+  goView('buyer');
+  state.savedOnly = true;
+  setActiveChip('saved');
+  render();
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+  if (!favs.size) showToast('No saved properties yet — tap the ♥ on any listing');
+}
+
+/* ----- confirm modal ----- */
+let cfCb = null;
+function askConfirm(title, body, okLabel, danger, cb) {
+  $('#cfTitle').textContent = title;
+  $('#cfBody').textContent = body;
+  const y = $('#cfYes');
+  y.textContent = okLabel || 'Confirm';
+  y.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+  cfCb = cb;
+  $('#confirmModal').classList.add('open');
+}
+function syncOverlay() { if (!$('.m-back.open')) document.body.style.overflow = ''; }
+
+/* ----- seller dashboard ----- */
+function renderSeller() {
+  const u = Auth.user;
+  if (!u) return;
+  $('#slHello').textContent = 'Welcome back, ' + u.name.split(' ')[0];
+  $('#slSub').textContent = (u.agency ? u.agency + ' · ' : '') + 'Update prices and availability instantly — buyers see your changes immediately.';
+  const mine = listings.filter(l => l.owner === u.email);
+  const live = mine.filter(l => ['published', 'under-offer'].includes(l.status)).length;
+  const pending = mine.filter(l => l.status === 'pending').length;
+  const value = mine.filter(l => l.status !== 'hidden').reduce((s, l) => s + l.price, 0);
+  const edits = mine.reduce((s, l) => s + (l.history || []).filter(h => h.field === 'price').length, 0);
+  $('#slStats').innerHTML = [
+    [live, 'Live listings', ''],
+    [pending, 'Awaiting review', pending ? 'warn' : ''],
+    [NF(value), 'Portfolio asking value', ''],
+    [edits, 'Price updates made', '']
+  ].map(s => `<div class="stat ${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  $('#slRows').innerHTML = mine.map(l => {
+    const st = STATUS[l.status] || STATUS.published;
+    return `<div class="lrow">
+      <img src="${CDN + l.img}" alt="">
+      <div class="lcell-info">
+        <h3>${l.t}</h3>
+        <div class="loc">${pinSvg} ${l.area}, ${l.city}</div>
+        <div class="lviews">${l.views || 0} views · ${l.doc}</div>
+      </div>
+      <div class="lcell-price"><span class="lprice">${NF(l.price)} <span class="per">${l.per}</span></span></div>
+      <div class="lcell-status"><span class="stpill ${st.cls}"><i></i>${st.label}</span></div>
+      <div class="lcell-act"><button class="btn btn-line" data-edit="${l.id}">Edit</button></div>
+    </div>`;
+  }).join('');
+  $('#slEmpty').style.display = mine.length ? 'none' : 'block';
+  const mine2 = audit.filter(a => a.actor === u.name).slice(0, 8);
+  $('#slLog').innerHTML = mine2.length
+    ? mine2.map(a => `<li><span><b>${a.action}</b>${a.detail ? ' — ' + a.detail : ''}</span><span class="atime">${timeAgo(a.at)}</span></li>`).join('')
+    : '<li><span>No activity yet — edit a price or add a listing.</span></li>';
+}
+
+/* ----- edit listing ----- */
+function compsRange(l) {
+  let pool = listings.filter(x => x.id !== l.id && x.purpose === l.purpose && x.area === l.area);
+  let label = l.area;
+  if (pool.length < 2) { pool = listings.filter(x => x.id !== l.id && x.purpose === l.purpose && x.city === l.city); label = l.city; }
+  if (pool.length < 2) return 'Set a realistic asking price — overpriced homes sit for months.';
+  const ps = pool.map(x => x.price).sort((a, b) => a - b);
+  return `Comparable ${l.purpose === 'land' ? 'plots' : 'listings'} in ${label} ask ${NF(ps[0])} – ${NF(ps[ps.length - 1])}${l.per}.`;
+}
+let editingId = null;
+function openEdit(id) {
+  const l = listings.find(x => x.id === id);
+  const u = Auth.user;
+  if (!l || !u) return;
+  if (u.role !== 'admin' && l.owner !== u.email) { showToast('You can only edit your own listings'); return; }
+  editingId = id;
+  $('#emPurpose').textContent = PURPOSE_LABEL[l.purpose] || '';
+  $('#emTitle').textContent = l.t;
+  $('#emLoc').textContent = `${l.area}, ${l.city} · ${l.type} · ${l.sqm}`;
+  $('#emPrice').value = l.price;
+  $('#emRange').textContent = compsRange(l);
+  const opts = ['pending', 'published', 'under-offer', 'hidden'].filter(s => u.role === 'admin' || s !== 'pending' || l.status === 'pending');
+  $('#emStatus').innerHTML = opts.map(s =>
+    `<option value="${s}"${l.status === s ? ' selected' : ''}${s === 'pending' && u.role !== 'admin' ? ' disabled' : ''}>${STATUS[s].label}${s === 'pending' && u.role !== 'admin' ? ' — awaiting GreenNest review' : ''}</option>`).join('');
+  $('#emPhone').value = l.phone || '';
+  $('#emDesc').value = l.desc || '';
+  descCount();
+  const hist = (l.history || []).slice(-6).reverse();
+  $('#emHistoryWrap').style.display = hist.length ? '' : 'none';
+  $('#emHistory').innerHTML = hist.map(h =>
+    `<li><span>${h.field === 'price' ? NF(h.from) + ' → ' + NF(h.to) : h.from + ' → ' + h.to}</span><span>${timeAgo(h.at)}</span></li>`).join('');
+  $('#emErr').textContent = '';
+  $('#editModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function descCount() { $('#emDescCount').textContent = $('#emDesc').value.length; }
+$('#emDesc').addEventListener('input', descCount);
+
+$('#editForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const l = listings.find(x => x.id === editingId);
+  const u = Auth.user;
+  if (!l || !u) return;
+  const err = $('#emErr');
+  const price = Math.round(Number($('#emPrice').value));
+  if (!price || price < 100000) { err.textContent = 'Enter a realistic asking price (minimum ₦100,000)'; return; }
+  const status = $('#emStatus').value;
+  const desc = $('#emDesc').value.trim();
+  const phone = $('#emPhone').value.trim();
+  const oldPrice = l.price;
+  l.history = l.history || [];
+  const changes = [];
+  if (price !== l.price) {
+    l.history.push({ field: 'price', from: l.price, to: price, at: Date.now() });
+    changes.push('price ' + NF(l.price) + ' → ' + NF(price));
+  }
+  if (status !== l.status) {
+    l.history.push({ field: 'status', from: STATUS[l.status].label, to: STATUS[status].label, at: Date.now() });
+    changes.push('status → ' + STATUS[status].label);
+  }
+  if (desc !== (l.desc || '')) { l.desc = desc; changes.push('description'); }
+  if (phone !== (l.phone || '')) { l.phone = phone; changes.push('contact phone'); }
+  if (!changes.length) showToast('No changes to save');
+  else {
+    l.price = price;
+    l.status = status;
+    saveListings();
+    logAudit(u.name, 'Edited listing', `${l.t} · ${changes.join(', ')}`);
+    showToast('Saved — buyers now see ' + NF(l.price) + (l.per || '') + (price < oldPrice ? ' · flagged as a price cut' : ''));
+  }
+  $('#editModal').classList.remove('open');
+  syncOverlay();
+  if (currentView === 'admin') renderAdmin();
+  else renderSeller();
+  render();
+});
+
+/* ----- add listing ----- */
+function addPerHint() {
+  const p = $('#adPurpose').value;
+  $('#adPerHint').textContent = p === 'rent' ? 'per year (Nigerian rents are quoted /yr)' : p === 'shortlet' ? 'per night' : 'total price';
+}
+$('#adPurpose').addEventListener('change', addPerHint);
+function openAdd() {
+  const u = Auth.user;
+  if (!u || u.role === 'buyer') return;
+  $('#addForm').reset();
+  addPerHint();
+  $('#adErr').textContent = '';
+  $('#addModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = Auth.user;
+  if (!u || u.role === 'buyer') return;
+  const err = $('#adErr');
+  const t = $('#adTitle').value.trim();
+  const price = Math.round(Number($('#adPrice').value));
+  const area = $('#adArea').value.trim();
+  if (t.length < 8) { err.textContent = 'Give the listing a clear title (at least 8 characters)'; return; }
+  if (!price || price < 100000) { err.textContent = 'Enter a realistic asking price (minimum ₦100,000)'; return; }
+  if (!area) { err.textContent = 'Add the area / neighbourhood'; return; }
+  const purpose = $('#adPurpose').value;
+  const city = $('#adCity').value;
+  listings.push({
+    id: 'u' + Date.now().toString(36), t, purpose, type: $('#adType').value, city, area,
+    price, per: purpose === 'rent' ? '/yr' : purpose === 'shortlet' ? '/night' : '',
+    beds: Number($('#adBeds').value) || null, baths: Number($('#adBaths').value) || null,
+    sqm: ($('#adSqm').value.trim() ? $('#adSqm').value.trim() + ' sqm' : '—'),
+    img: DEFAULT_LISTINGS[Math.floor(Math.random() * DEFAULT_LISTINGS.length)].img,
+    doc: 'Submitted for verification',
+    agent: u.name, agency: u.agency || 'GreenNest Partner',
+    hot: false, newb: true,
+    desc: $('#adDesc').value.trim() || (t + ' in ' + area + ', ' + city + '. Contact for details and a free inspection.'),
+    owner: u.email, status: 'pending', history: [], verified: false,
+    phone: u.phone || '+234 700 000 0000', views: 0
+  });
+  saveListings();
+  logAudit(u.name, 'Created listing', t + ' — pending review');
+  $('#addModal').classList.remove('open');
+  syncOverlay();
+  renderSeller();
+  showToast('Submitted — GreenNest verifies documents before it goes live');
+});
+
+/* ----- admin panel ----- */
+let adminTabCur = 'listings';
+function adminTab(t) {
+  adminTabCur = t;
+  $$('.atab2').forEach(b => b.classList.toggle('active', b.dataset.atab2 === t));
+  ['adListings', 'adUsers', 'adActivity'].forEach(id => $('#' + id).style.display = id === 'ad' + t.charAt(0).toUpperCase() + t.slice(1) ? '' : 'none');
+}
+function renderAdmin() {
+  const u = Auth.user;
+  if (!u || u.role !== 'admin') return;
+  const sellers = users.filter(x => x.role === 'seller').length;
+  const pending = listings.filter(l => l.status === 'pending').length;
+  const live = listings.filter(l => ['published', 'under-offer'].includes(l.status)).length;
+  $('#adStats').innerHTML = [
+    [users.length, 'Accounts', ''],
+    [sellers, 'Sellers', ''],
+    [live, 'Live listings', ''],
+    [pending, 'Pending approval', pending ? 'warn' : '']
+  ].map(s => `<div class="stat ${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  $('#adListings').innerHTML = `<div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Property</th><th>Seller</th><th>Price</th><th>Status</th><th>Verified</th><th>Featured</th><th></th></tr></thead>
+    <tbody>${listings.map(l => `<tr>
+      <td><div class="t-title"><img src="${CDN + l.img}" alt="" loading="lazy"><span>${l.t}</span></div></td>
+      <td>${l.owner === 'platform@greennest.ng' ? 'GreenNest (platform)' : l.owner}</td>
+      <td class="price">${NF(l.price)} <span class="per">${l.per}</span></td>
+      <td><select data-astat="${l.id}">${['pending', 'published', 'under-offer', 'hidden'].map(s => `<option value="${s}"${l.status === s ? ' selected' : ''}>${STATUS[s].label}</option>`).join('')}</select></td>
+      <td><button class="tgl ${l.verified ? 'on' : ''}" data-aver="${l.id}">${l.verified ? '✓ Verified' : 'Unverified'}</button></td>
+      <td><button class="tgl ${l.hot ? 'on-amber' : ''}" data-ahot="${l.id}">${l.hot ? '★ Featured' : 'Standard'}</button></td>
+      <td><button class="tdel" data-adel="${l.id}">Delete</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+  $('#adUsers').innerHTML = `<div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+    <tbody>${users.map(x => `<tr>
+      <td><b>${x.name}</b>${x.agency ? `<div class="ag-role">${x.agency}</div>` : ''}</td>
+      <td>${x.email}</td>
+      <td><span class="role-pill rp-${x.role}">${x.role}</span></td>
+      <td>${x.joined}</td>
+      <td><button class="tgl ${x.active ? 'on' : ''}" data-uact="${x.id}"${x.role === 'admin' ? ' disabled style="opacity:.5"' : ''}>${x.active ? 'Active' : 'Deactivated'}</button></td>
+      <td>${x.role === 'admin' ? '' : `<button class="tdel" data-udel="${x.id}">Delete</button>`}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+  $('#adActivity').innerHTML = audit.length
+    ? `<div class="tblwrap"><table class="tbl"><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead><tbody>${audit.slice(0, 40).map(a => `<tr><td style="white-space:nowrap">${timeAgo(a.at)}</td><td><b>${a.actor}</b></td><td>${a.action}</td><td>${a.detail || ''}</td></tr>`).join('')}</tbody></table></div>`
+    : '<p class="hint">No activity recorded yet.</p>';
+  adminTab(adminTabCur);
+}
+function adminSetStatus(id, s) {
+  const l = listings.find(x => x.id === id);
+  if (!l || l.status === s) return;
+  const from = l.status;
+  l.history = l.history || [];
+  l.history.push({ field: 'status', from: STATUS[from].label, to: STATUS[s].label, at: Date.now() });
+  l.status = s;
+  if (from === 'pending' && s !== 'pending') {
+    l.verified = true;
+    logAudit(Auth.user.name, 'Approved listing', l.t);
+  } else {
+    logAudit(Auth.user.name, 'Admin set status', l.t + ' → ' + STATUS[s].label);
+  }
+  saveListings();
+  renderAdmin();
+  render();
+}
+function adminVerifyToggle(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  l.verified = !l.verified;
+  logAudit(Auth.user.name, l.verified ? 'Marked listing verified' : 'Removed verification', l.t);
+  saveListings(); renderAdmin(); render();
+}
+function adminHotToggle(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  l.hot = !l.hot;
+  logAudit(Auth.user.name, l.hot ? 'Featured listing' : 'Unfeatured listing', l.t);
+  saveListings(); renderAdmin(); render();
+}
+function adminDeleteListing(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  askConfirm('Delete listing?', '"' + l.t + '" will be removed for all buyers. This cannot be undone.', 'Delete listing', true, () => {
+    listings = listings.filter(x => x.id !== id);
+    saveListings();
+    logAudit(Auth.user.name, 'Deleted listing', l.t);
+    renderAdmin(); render();
+  });
+}
+function adminToggleUser(id) {
+  const x = users.find(v => v.id === id);
+  if (!x || x.role === 'admin') return;
+  x.active = !x.active;
+  saveUsers();
+  logAudit(Auth.user.name, x.active ? 'Reactivated account' : 'Deactivated account', x.email);
+  renderAdmin();
+}
+function adminDeleteUser(id) {
+  const x = users.find(v => v.id === id);
+  if (!x || x.role === 'admin') return;
+  askConfirm('Delete account?', x.name + ' (' + x.email + ') will lose access. Their listings remain on the platform as platform-managed.', 'Delete account', true, () => {
+    users = users.filter(v => v.id !== id);
+    saveUsers();
+    listings.forEach(l => { if (l.owner === x.email) l.owner = 'platform@greennest.ng'; });
+    saveListings();
+    logAudit(Auth.user.name, 'Deleted account', x.email);
+    renderAdmin();
+  });
+}
+function resetDemo() {
+  [LS.users, LS.session, LS.listings, LS.audit].forEach(k => localStorage.removeItem(k));
+  sessionStorage.removeItem(LS.session);
+  location.hash = '#top';
+  location.reload();
+}
+
+/* ----- delegated events ----- */
+document.addEventListener('click', e => {
+  const t = sel => e.target.closest(sel);
+  if (t('[data-close-auth]')) { closeAuth(); return; }
+  if (t('[data-close-edit]')) { $('#editModal').classList.remove('open'); syncOverlay(); return; }
+  if (t('[data-close-add]')) { $('#addModal').classList.remove('open'); syncOverlay(); return; }
+  if (t('#cfNo')) { $('#confirmModal').classList.remove('open'); cfCb = null; return; }
+  if (t('#cfYes')) { const cb = cfCb; cfCb = null; $('#confirmModal').classList.remove('open'); if (cb) cb(); return; }
+  const eye = t('[data-eye]');
+  if (eye) { const inp = $('#' + eye.dataset.eye); inp.type = inp.type === 'password' ? 'text' : 'password'; return; }
+  const demo = t('[data-demo]');
+  if (demo) { const parts = demo.dataset.demo.split('|'); switchAuthTab('signin'); $('#siEmail').value = parts[0]; $('#siPass').value = parts[1]; return; }
+  const atb = t('.atab');
+  if (atb) { switchAuthTab(atb.dataset.atab); return; }
+  const rc = t('.role-card');
+  if (rc) { setSignupRole(rc.dataset.role); return; }
+  if (t('#signBtn')) { openAuth('signin'); return; }
+  if (t('#userBtn')) { $('#userChip').classList.toggle('open'); return; }
+  if (!t('#userChip')) $('#userChip').classList.remove('open');
+  if (t('#ucDash')) { closeUserMenu(); goView(Auth.user && Auth.user.role === 'admin' ? 'admin' : 'seller'); return; }
+  if (t('#ucSaved') || t('[data-uc-saved]')) { closeUserMenu(); closeDrawer(); goBuyerSaved(); return; }
+  if (t('#ucUpgrade') || t('[data-upgrade]')) { closeUserMenu(); closeDrawer(); doUpgrade(); return; }
+  if (t('#ucSignOut') || t('[data-signout]')) { closeUserMenu(); closeDrawer(); signOut(); return; }
+  if (t('#postBtn')) {
+    e.preventDefault();
+    const u = Auth.user;
+    if (!u) { openAuth('signup', 'Create a free seller account to list your property', 'seller'); return; }
+    if (u.role === 'buyer') { doUpgrade(); return; }
+    goView(u.role === 'admin' ? 'admin' : 'seller');
+    return;
+  }
+  if (t('[data-open-auth]')) { closeDrawer(); openAuth('signin'); return; }
+  if (t('[data-open-signup]')) { closeDrawer(); openAuth('signup', 'Create a free seller account — list in minutes', 'seller'); return; }
+  const gv = t('[data-go-view]');
+  if (gv) { closeDrawer(); goView(gv.dataset.goView); return; }
+  if (t('[data-add]')) { openAdd(); return; }
+  if (t('#forgotLink')) { showToast('Demo build — use one of the demo accounts'); return; }
+  if (t('#emContactAdmin')) { logAudit(Auth.user ? Auth.user.name : 'Seller', 'Requested a verified-fact change', $('#emTitle').textContent); showToast('Request sent — GreenNest support will reach out'); return; }
+  if (t('#resetDemo')) { askConfirm('Reset demo data', 'This clears every account, listing, edit and activity entry stored in your browser and restores the original demo. Continue?', 'Reset everything', true, resetDemo); return; }
+  const ed = t('[data-edit]');
+  if (ed) { openEdit(ed.dataset.edit); return; }
+  const del = t('[data-adel]');
+  if (del) { adminDeleteListing(del.dataset.adel); return; }
+  const udel = t('[data-udel]');
+  if (udel) { adminDeleteUser(udel.dataset.udel); return; }
+  const uact = t('[data-uact]');
+  if (uact) { adminToggleUser(uact.dataset.uact); return; }
+  const aver = t('[data-aver]');
+  if (aver) { adminVerifyToggle(aver.dataset.aver); return; }
+  const ahot = t('[data-ahot]');
+  if (ahot) { adminHotToggle(ahot.dataset.ahot); return; }
+  const at2 = t('.atab2');
+  if (at2) { adminTab(at2.dataset.atab2); return; }
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-astat]');
+  if (s) adminSetStatus(s.dataset.astat, s.value);
+});
+$$('.m-back').forEach(m => m.addEventListener('click', e => {
+  if (e.target !== m) return;
+  m.classList.remove('open');
+  if (m.id === 'confirmModal') cfCb = null;
+  syncOverlay();
+}));
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  ['#authModal', '#editModal', '#addModal', '#confirmModal'].forEach(s => $(s).classList.remove('open'));
+  closeUserMenu();
+  syncOverlay();
+});
+
 /* init */
 $('#inDate').min = new Date().toISOString().slice(0, 10);
 $('#yy').textContent = new Date().getFullYear();
 buildBudget();
 render();
 fmtCalc();
+pwFeedback();
+
+/* auth boot — restore session, then route */
+(async () => {
+  await Auth.init();
+  updateAuthUI();
+  onHash();
+})();
 </script>
 </body>
 </html>
